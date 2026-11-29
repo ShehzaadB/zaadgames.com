@@ -1,0 +1,16 @@
+{
+  "name": "ZaadGames — Free Online Games",
+  "short_name": "ZaadGames",
+  "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#14121c",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "assets/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Let the AdSense crawler evaluate pages for relevant ads
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://zaadgames.com/sitemap.xml
