@@ -109,12 +109,12 @@ window.ZAAD_GAMES = [
   "keywords": "bubble shooter pop match three colors aim arcade puzzle"
  },
  {
-  "slug": "snack-bounce",
-  "title": "Snack Bounce",
-  "tagline": "Bounce every falling snack across the kitchen and into the basket.",
+  "slug": "bounce-relay",
+  "title": "Bounce Relay",
+  "tagline": "Bounce glowing orbs across the field and into the receiver.",
   "category": "Arcade",
-  "icon": "fa-cookie-bite",
-  "gradient": "from-orange-400 via-amber-500 to-yellow-400",
-  "keywords": "catch bounce trampoline food falling juggle arcade reflex basket"
+  "icon": "fa-bezier-curve",
+  "gradient": "from-violet-500 via-indigo-500 to-cyan-400",
+  "keywords": "catch bounce relay orbs paddle juggle reflex arcade snack"
  }
 ]
