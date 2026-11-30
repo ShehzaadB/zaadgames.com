@@ -30,11 +30,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "contact@zaadgames.com"}]}</script>
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css?v=74005d7c17">
+  <link rel="stylesheet" href="assets/css/styles.css?v=e8958a8082">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "pyroluxury@gmail.com"}]}</script>
 </head>
-<body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+<body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased" data-root="">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
 
   <header class="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-lg">
@@ -45,7 +45,7 @@
       </a>
       <nav aria-label="Main" class="hidden items-center gap-1 md:flex"><a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">Home</a><a href="games.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">All Games</a><a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors bg-accent text-accent-foreground" aria-current=page>About</a><a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">Contact</a></nav>
       <div class="ml-auto flex items-center gap-1">
-        <a href="games.html" class="btn btn-ghost btn-icon" aria-label="Search games"><i class="fa-solid fa-magnifying-glass " aria-hidden="true"></i></a>
+        <a href="games.html" class="btn btn-ghost btn-icon" data-search-open aria-label="Search games" title="Search games (Ctrl+K)"><i class="fa-solid fa-magnifying-glass " aria-hidden="true"></i></a>
         <button type="button" class="btn btn-ghost btn-icon" data-theme-toggle aria-label="Toggle dark mode">
           <span class="hidden dark:inline"><i class="fa-solid fa-sun " aria-hidden="true"></i></span><span class="dark:hidden"><i class="fa-solid fa-moon " aria-hidden="true"></i></span>
         </button>
@@ -66,7 +66,7 @@
       <section class="mt-16 grid gap-6 sm:grid-cols-2"><div class="rounded-2xl border border-border/70 bg-card p-6"><span class="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><i class="fa-solid fa-rocket " aria-hidden="true"></i></span><h2 class="mt-4 text-lg font-semibold">Fast by default</h2><p class="mt-1.5 leading-7 text-muted-foreground">Games are lightweight and load in seconds, even on slower connections.</p></div><div class="rounded-2xl border border-border/70 bg-card p-6"><span class="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><i class="fa-solid fa-heart " aria-hidden="true"></i></span><h2 class="mt-4 text-lg font-semibold">Made with care</h2><p class="mt-1.5 leading-7 text-muted-foreground">Every game is designed, built and tested in-house — no low-effort clones.</p></div><div class="rounded-2xl border border-border/70 bg-card p-6"><span class="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><i class="fa-solid fa-users " aria-hidden="true"></i></span><h2 class="mt-4 text-lg font-semibold">For everyone</h2><p class="mt-1.5 leading-7 text-muted-foreground">Simple controls, clear rules and content suitable for all ages.</p></div><div class="rounded-2xl border border-border/70 bg-card p-6"><span class="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><i class="fa-solid fa-code " aria-hidden="true"></i></span><h2 class="mt-4 text-lg font-semibold">Open web</h2><p class="mt-1.5 leading-7 text-muted-foreground">Built on modern web standards so they run on any device with a browser.</p></div></section>
       <section class="mx-auto mt-16 max-w-3xl space-y-5 leading-8 text-muted-foreground">
         <h2 class="text-2xl font-bold text-foreground">Our story</h2>
-        <p>We started ZaadGames because we missed the days when you could open a website and be playing a game a few seconds later. Today the library includes 7 games across arcade, puzzle, strategy and skill categories — from relaxed brain teasers to fast-paced reflex challenges.</p>
+        <p>We started ZaadGames because we missed the days when you could open a website and be playing a game a few seconds later. Today the library includes 10 games across arcade, puzzle, strategy and skill categories — from relaxed brain teasers to fast-paced reflex challenges.</p>
         <p>The site is supported by advertising. We keep ads clearly labeled and away from game controls so they never get in the way of play. If you have an idea for a new game, found a bug, or just want to say hi, we'd love to hear from you.</p>
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="games.html" class="btn btn-primary btn-lg">Play our games</a>
@@ -101,6 +101,15 @@
     </div>
   </footer>
   <div id="toast-region" class="pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col gap-2" aria-live="polite"></div>
-  <script src="assets/js/site.js" defer></script>
+  <dialog id="search-dialog" aria-label="Search games" class="search-dialog">
+    <div class="flex items-center gap-3 border-b border-border px-4">
+      <i class="fa-solid fa-magnifying-glass text-muted-foreground" aria-hidden="true"></i>
+      <input id="search-input" type="text" placeholder="Search games…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-label="Search games" class="h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground">
+      <kbd class="hidden rounded-md border border-border px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground sm:inline">Esc</kbd>
+    </div>
+    <ul id="search-results" role="listbox" aria-label="Results" class="max-h-[60vh] overflow-y-auto p-2"></ul>
+  </dialog>
+  <script src="assets/js/games-index.js?v=2ef8d02e1e" defer></script>
+  <script src="assets/js/site.js?v=67803df953" defer></script>
 </body>
 </html>

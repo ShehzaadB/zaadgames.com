@@ -30,11 +30,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "contact@zaadgames.com"}]}</script>
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css?v=74005d7c17">
+  <link rel="stylesheet" href="assets/css/styles.css?v=e8958a8082">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "pyroluxury@gmail.com"}]}</script>
 </head>
-<body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+<body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased" data-root="">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
 
   <header class="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-lg">
@@ -45,7 +45,7 @@
       </a>
       <nav aria-label="Main" class="hidden items-center gap-1 md:flex"><a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">Home</a><a href="games.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">All Games</a><a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">About</a><a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors bg-accent text-accent-foreground" aria-current=page>Contact</a></nav>
       <div class="ml-auto flex items-center gap-1">
-        <a href="games.html" class="btn btn-ghost btn-icon" aria-label="Search games"><i class="fa-solid fa-magnifying-glass " aria-hidden="true"></i></a>
+        <a href="games.html" class="btn btn-ghost btn-icon" data-search-open aria-label="Search games" title="Search games (Ctrl+K)"><i class="fa-solid fa-magnifying-glass " aria-hidden="true"></i></a>
         <button type="button" class="btn btn-ghost btn-icon" data-theme-toggle aria-label="Toggle dark mode">
           <span class="hidden dark:inline"><i class="fa-solid fa-sun " aria-hidden="true"></i></span><span class="dark:hidden"><i class="fa-solid fa-moon " aria-hidden="true"></i></span>
         </button>
@@ -63,13 +63,13 @@
           <p class="text-sm font-semibold tracking-wider text-primary uppercase">Contact</p>
           <h1 class="mt-3 text-4xl font-bold">We'd love to hear from you</h1>
           <p class="mt-4 text-lg leading-8 text-muted-foreground">Questions, feedback or ideas — send us a message and we'll get back to you, usually within two business days.</p>
-          <a href="mailto:contact@zaadgames.com" class="mt-6 inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 font-medium hover:border-primary/40"><i class="fa-solid fa-envelope text-primary" aria-hidden="true"></i> contact@zaadgames.com</a>
+          <a href="mailto:pyroluxury@gmail.com" class="mt-6 inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 font-medium hover:border-primary/40"><i class="fa-solid fa-envelope text-primary" aria-hidden="true"></i> pyroluxury@gmail.com</a>
           <ul class="mt-10 space-y-5"><li class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><i class="fa-solid fa-bug " aria-hidden="true"></i></span><div><h2 class="font-semibold">Report a bug</h2><p class="text-sm text-muted-foreground">Tell us the game, your device and browser, and what happened.</p></div></li><li class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><i class="fa-solid fa-lightbulb " aria-hidden="true"></i></span><div><h2 class="font-semibold">Suggest a game</h2><p class="text-sm text-muted-foreground">Have an idea you&#x27;d love to play? We read every suggestion.</p></div></li><li class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><i class="fa-solid fa-handshake " aria-hidden="true"></i></span><div><h2 class="font-semibold">Business &amp; press</h2><p class="text-sm text-muted-foreground">Partnerships, advertising and media enquiries.</p></div></li></ul>
         </div>
         <div class="card h-fit p-6">
           <h2 class="font-heading text-xl font-semibold">Send a message</h2>
           <p class="mt-1 text-sm text-muted-foreground">All fields are required.</p>
-          <form id="contact-form" data-email="contact@zaadgames.com" class="mt-6 space-y-4">
+          <form id="contact-form" data-email="pyroluxury@gmail.com" class="mt-6 space-y-4">
             <div class="grid gap-4 sm:grid-cols-2">
               <label class="flex flex-col gap-1.5 text-sm font-medium">Name<input name="name" required autocomplete="name" class="input"></label>
               <label class="flex flex-col gap-1.5 text-sm font-medium">Email<input name="email" type="email" required autocomplete="email" class="input"></label>
@@ -112,6 +112,15 @@
     </div>
   </footer>
   <div id="toast-region" class="pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col gap-2" aria-live="polite"></div>
-  <script src="assets/js/site.js" defer></script>
+  <dialog id="search-dialog" aria-label="Search games" class="search-dialog">
+    <div class="flex items-center gap-3 border-b border-border px-4">
+      <i class="fa-solid fa-magnifying-glass text-muted-foreground" aria-hidden="true"></i>
+      <input id="search-input" type="text" placeholder="Search games…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-label="Search games" class="h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground">
+      <kbd class="hidden rounded-md border border-border px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground sm:inline">Esc</kbd>
+    </div>
+    <ul id="search-results" role="listbox" aria-label="Results" class="max-h-[60vh] overflow-y-auto p-2"></ul>
+  </dialog>
+  <script src="assets/js/games-index.js?v=2ef8d02e1e" defer></script>
+  <script src="assets/js/site.js?v=67803df953" defer></script>
 </body>
 </html>

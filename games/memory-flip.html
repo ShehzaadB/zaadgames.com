@@ -30,12 +30,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="../assets/css/styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "contact@zaadgames.com"}]}</script>
+  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css?v=74005d7c17">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=e8958a8082">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "pyroluxury@gmail.com"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Memory Flip", "description": "Flip cards two at a time to find matching icons. Memory Flip trains short-term memory and concentration, with three difficulty levels from a relaxed 4×3 board to a demanding 6×4 grid. Your best move count is saved on this device so you can keep beating it.", "url": "https://zaadgames.com/games/memory-flip.html", "genre": "Puzzle", "gamePlatform": ["Web browser", "Mobile"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://zaadgames.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zaadgames.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://zaadgames.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Memory Flip", "item": "https://zaadgames.com/games/memory-flip.html"}]}]}</script>
 </head>
-<body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+<body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased" data-root="../">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
 
   <header class="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-lg">
@@ -46,7 +46,7 @@
       </a>
       <nav aria-label="Main" class="hidden items-center gap-1 md:flex"><a href="../index.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">Home</a><a href="../games.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors bg-accent text-accent-foreground" aria-current=page>All Games</a><a href="../about.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">About</a><a href="../contact.html" class="rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">Contact</a></nav>
       <div class="ml-auto flex items-center gap-1">
-        <a href="../games.html" class="btn btn-ghost btn-icon" aria-label="Search games"><i class="fa-solid fa-magnifying-glass " aria-hidden="true"></i></a>
+        <a href="../games.html" class="btn btn-ghost btn-icon" data-search-open aria-label="Search games" title="Search games (Ctrl+K)"><i class="fa-solid fa-magnifying-glass " aria-hidden="true"></i></a>
         <button type="button" class="btn btn-ghost btn-icon" data-theme-toggle aria-label="Toggle dark mode">
           <span class="hidden dark:inline"><i class="fa-solid fa-sun " aria-hidden="true"></i></span><span class="dark:hidden"><i class="fa-solid fa-moon " aria-hidden="true"></i></span>
         </button>
@@ -135,7 +135,45 @@
 
       <section class="mt-16" aria-labelledby="related">
         <h2 id="related" class="mb-6 text-2xl font-bold">You might also like</h2>
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><a href="../games/neon-snake.html"  class="game-card group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><a href="../games/gem-fusion.html"  class="game-card group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
+          <div class="relative">
+            <div class="relative grid place-items-center overflow-hidden bg-gradient-to-br text-white from-violet-500 via-fuchsia-500 to-pink-500 aspect-[4/3]">
+            <div class="bg-grid absolute inset-0 opacity-30 mix-blend-overlay" aria-hidden="true"></div>
+            <div class="absolute -top-10 -right-10 size-40 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></div>
+            <i class="fa-solid fa-gem relative drop-shadow-lg text-5xl transition-transform duration-300 group-hover:scale-110" aria-hidden="true"></i>
+          </div>
+            <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
+              <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
+            </div>
+            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+          </div>
+          <div class="flex flex-1 flex-col gap-1.5 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-semibold">Gem Fusion</h3>
+              <span class="badge badge-secondary shrink-0">Puzzle</span>
+            </div>
+            <p class="line-clamp-2 text-sm text-muted-foreground">Slide the board, fuse matching gems, forge the crown.</p>
+          </div>
+        </a><a href="../games/sudoku.html"  class="game-card group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
+          <div class="relative">
+            <div class="relative grid place-items-center overflow-hidden bg-gradient-to-br text-white from-sky-500 via-cyan-500 to-teal-500 aspect-[4/3]">
+            <div class="bg-grid absolute inset-0 opacity-30 mix-blend-overlay" aria-hidden="true"></div>
+            <div class="absolute -top-10 -right-10 size-40 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></div>
+            <i class="fa-solid fa-table-cells relative drop-shadow-lg text-5xl transition-transform duration-300 group-hover:scale-110" aria-hidden="true"></i>
+          </div>
+            <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
+              <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
+            </div>
+            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+          </div>
+          <div class="flex flex-1 flex-col gap-1.5 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-semibold">Sudoku</h3>
+              <span class="badge badge-secondary shrink-0">Puzzle</span>
+            </div>
+            <p class="line-clamp-2 text-sm text-muted-foreground">Fill the grid so every row, column and box has 1–9.</p>
+          </div>
+        </a><a href="../games/neon-snake.html"  class="game-card group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
           <div class="relative">
             <div class="relative grid place-items-center overflow-hidden bg-gradient-to-br text-white from-emerald-400 via-teal-500 to-cyan-600 aspect-[4/3]">
             <div class="bg-grid absolute inset-0 opacity-30 mix-blend-overlay" aria-hidden="true"></div>
@@ -153,44 +191,6 @@
               <span class="badge badge-secondary shrink-0">Arcade</span>
             </div>
             <p class="line-clamp-2 text-sm text-muted-foreground">Eat, grow, and don&#x27;t bite your own tail.</p>
-          </div>
-        </a><a href="../games/tic-tac-toe.html"  class="game-card group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
-          <div class="relative">
-            <div class="relative grid place-items-center overflow-hidden bg-gradient-to-br text-white from-sky-400 via-blue-500 to-indigo-600 aspect-[4/3]">
-            <div class="bg-grid absolute inset-0 opacity-30 mix-blend-overlay" aria-hidden="true"></div>
-            <div class="absolute -top-10 -right-10 size-40 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></div>
-            <i class="fa-solid fa-xmark relative drop-shadow-lg text-5xl transition-transform duration-300 group-hover:scale-110" aria-hidden="true"></i>
-          </div>
-            <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
-              <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
-            </div>
-            
-          </div>
-          <div class="flex flex-1 flex-col gap-1.5 p-4">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-semibold">Tic-Tac-Toe</h3>
-              <span class="badge badge-secondary shrink-0">Strategy</span>
-            </div>
-            <p class="line-clamp-2 text-sm text-muted-foreground">Outsmart an unbeatable AI — or a friend.</p>
-          </div>
-        </a><a href="../games/reflex-rush.html"  class="game-card group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
-          <div class="relative">
-            <div class="relative grid place-items-center overflow-hidden bg-gradient-to-br text-white from-amber-400 via-orange-500 to-rose-500 aspect-[4/3]">
-            <div class="bg-grid absolute inset-0 opacity-30 mix-blend-overlay" aria-hidden="true"></div>
-            <div class="absolute -top-10 -right-10 size-40 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></div>
-            <i class="fa-solid fa-bolt relative drop-shadow-lg text-5xl transition-transform duration-300 group-hover:scale-110" aria-hidden="true"></i>
-          </div>
-            <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
-              <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
-            </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
-          </div>
-          <div class="flex flex-1 flex-col gap-1.5 p-4">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-semibold">Reflex Rush</h3>
-              <span class="badge badge-secondary shrink-0">Skill</span>
-            </div>
-            <p class="line-clamp-2 text-sm text-muted-foreground">How fast are your reactions, really?</p>
           </div>
         </a></div>
       </section>
@@ -222,7 +222,16 @@
     </div>
   </footer>
   <div id="toast-region" class="pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col gap-2" aria-live="polite"></div>
-  <script src="../assets/js/site.js" defer></script>
-  <script src="../assets/js/games/memory-flip.js" defer></script>
+  <dialog id="search-dialog" aria-label="Search games" class="search-dialog">
+    <div class="flex items-center gap-3 border-b border-border px-4">
+      <i class="fa-solid fa-magnifying-glass text-muted-foreground" aria-hidden="true"></i>
+      <input id="search-input" type="text" placeholder="Search games…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-label="Search games" class="h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground">
+      <kbd class="hidden rounded-md border border-border px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground sm:inline">Esc</kbd>
+    </div>
+    <ul id="search-results" role="listbox" aria-label="Results" class="max-h-[60vh] overflow-y-auto p-2"></ul>
+  </dialog>
+  <script src="../assets/js/games-index.js?v=2ef8d02e1e" defer></script>
+  <script src="../assets/js/site.js?v=67803df953" defer></script>
+  <script src="../assets/js/games/memory-flip.js?v=48da5c1b6f" defer></script>
 </body>
 </html>
