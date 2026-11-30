@@ -107,5 +107,14 @@ window.ZAAD_GAMES = [
   "icon": "fa-circle-dot",
   "gradient": "from-cyan-400 via-sky-500 to-indigo-500",
   "keywords": "bubble shooter pop match three colors aim arcade puzzle"
+ },
+ {
+  "slug": "snack-bounce",
+  "title": "Snack Bounce",
+  "tagline": "Bounce every falling snack across the kitchen and into the basket.",
+  "category": "Arcade",
+  "icon": "fa-cookie-bite",
+  "gradient": "from-orange-400 via-amber-500 to-yellow-400",
+  "keywords": "catch bounce trampoline food falling juggle arcade reflex basket"
  }
 ]
