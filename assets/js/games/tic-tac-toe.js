@@ -10,7 +10,7 @@
   root.innerHTML =
     '<div class="mx-auto flex w-full max-w-[440px] flex-col gap-4">' +
     '  <div class="seg grid grid-cols-4 [&>button]:px-2 [&>button]:text-xs sm:[&>button]:text-sm">' +
-         MODES.map(function (m) { return '<button type="button" data-mode="' + m[0] + '" aria-pressed="false"><i class="fa-solid ' + m[2] + ' hidden sm:inline"></i> ' + m[1] + "</button>" }).join("") +
+         MODES.map(function (m) { return '<button type="button" data-mode="' + m[0] + '" aria-pressed="false"><span class="hidden sm:inline"><i class="fa-solid ' + m[2] + '"></i></span> ' + m[1] + "</button>" }).join("") +
     "  </div>" +
     '  <div class="grid grid-cols-3 gap-2">' +
     '    <div class="stat [&>span:last-child]:text-primary"><span id="tt-xl">You</span><span id="tt-x">0</span></div>' +
