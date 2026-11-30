@@ -289,8 +289,8 @@
     '        <div class="stat"><span id="ch-bl">CPU</span><span id="ch-bw">0</span></div>' +
     "      </div>" +
     '      <div class="space-y-1 rounded-xl border border-border bg-background/60 px-3 py-2 text-sm">' +
-    '        <div class="flex min-h-6 items-center gap-1 text-muted-foreground" id="ch-cap-w" title="Captured by White"></div>' +
-    '        <div class="flex min-h-6 items-center gap-1 text-muted-foreground" id="ch-cap-b" title="Captured by Black"></div>' +
+    '        <div class="flex min-h-6 flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground" id="ch-cap-w" title="Pieces captured by White"></div>' +
+    '        <div class="flex min-h-6 flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground" id="ch-cap-b" title="Pieces captured by Black"></div>' +
     "      </div>" +
     '      <ol id="ch-moves" class="h-36 overflow-y-auto rounded-xl border border-border bg-background/60 px-3 py-2 font-mono text-sm md:h-52" aria-label="Move list"></ol>' +
     '      <div class="grid grid-cols-2 gap-2">' +
@@ -327,12 +327,23 @@
     return (inCheck(S) ? "Check! " : "") + t
   }
 
+  function material(c) {
+    return S.b.reduce(function (sum, p) { return p && color(p) === c ? sum + VAL[p.toLowerCase()] : sum }, 0)
+  }
+
+  // Captured pieces grouped by type ("pawn ×3") so the row stays compact,
+  // plus the material lead in pawns on the side that's ahead.
   function capturedHtml(byColor) {
     var start = { p: 8, n: 2, b: 2, r: 2, q: 1 }, victim = other(byColor), html = ""
     ;["q", "r", "b", "n", "p"].forEach(function (t) {
       var have = S.b.filter(function (p) { return p && p.toLowerCase() === t && color(p) === victim }).length
-      for (var i = have; i < start[t]; i++) html += '<i class="fa-solid ' + ICON[t] + '"></i>'
+      var lost = Math.max(0, start[t] - have) // promotions can push "have" above the start count
+      if (!lost) return
+      html += '<span class="inline-flex items-center gap-0.5" title="' + lost + " " + NAME[t] + (lost > 1 ? "s" : "") + '">' +
+        '<i class="fa-solid ' + ICON[t] + '"></i>' + (lost > 1 ? '<span class="font-mono text-[11px]">×' + lost + "</span>" : "") + "</span>"
     })
+    var lead = Math.round((material(byColor) - material(victim)) / 100)
+    if (lead > 0) html += '<span class="ml-auto text-xs font-semibold text-foreground">+' + lead + "</span>"
     return html || '<span class="text-xs">—</span>'
   }
 
@@ -366,8 +377,8 @@
     document.getElementById("ch-w").textContent = tally.w
     document.getElementById("ch-bw").textContent = tally.b
     document.getElementById("ch-d").textContent = tally.d
-    document.getElementById("ch-cap-w").innerHTML = '<span class="mr-1 text-xs font-medium">White</span>' + capturedHtml("w")
-    document.getElementById("ch-cap-b").innerHTML = '<span class="mr-1 text-xs font-medium">Black</span>' + capturedHtml("b")
+    document.getElementById("ch-cap-w").innerHTML = '<span class="w-10 shrink-0 text-xs font-medium">White</span>' + capturedHtml("w")
+    document.getElementById("ch-cap-b").innerHTML = '<span class="w-10 shrink-0 text-xs font-medium">Black</span>' + capturedHtml("b")
 
     var list = document.getElementById("ch-moves"), rows = ""
     for (var k = 0; k < sans.length; k += 2) {

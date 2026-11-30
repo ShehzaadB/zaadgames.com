@@ -48,11 +48,11 @@ window.ZAAD_GAMES = [
  {
   "slug": "type-sprint",
   "title": "Type Sprint",
-  "tagline": "Measure your typing speed in 30 seconds.",
+  "tagline": "A minimal typing test with live feedback and detailed results.",
   "category": "Skill",
   "icon": "fa-keyboard",
   "gradient": "from-slate-500 via-slate-700 to-zinc-900",
-  "keywords": "typing test wpm keyboard speed words"
+  "keywords": "typing test wpm keyboard speed words accuracy touch typing"
  },
  {
   "slug": "chess",
@@ -89,5 +89,23 @@ window.ZAAD_GAMES = [
   "icon": "fa-layer-group",
   "gradient": "from-indigo-500 via-blue-500 to-sky-400",
   "keywords": "stack tower blocks timing tap arcade build"
+ },
+ {
+  "slug": "word-search",
+  "title": "Word Search",
+  "tagline": "Find every hidden word in the letter grid.",
+  "category": "Puzzle",
+  "icon": "fa-spell-check",
+  "gradient": "from-lime-400 via-emerald-500 to-teal-600",
+  "keywords": "word search find words letters grid vocabulary themes spelling"
+ },
+ {
+  "slug": "bubble-burst",
+  "title": "Bubble Burst",
+  "tagline": "Aim, bounce and pop matching bubbles before they reach the line.",
+  "category": "Arcade",
+  "icon": "fa-circle-dot",
+  "gradient": "from-cyan-400 via-sky-500 to-indigo-500",
+  "keywords": "bubble shooter pop match three colors aim arcade puzzle"
  }
 ]
