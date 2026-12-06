@@ -116,5 +116,50 @@ window.ZAAD_GAMES = [
   "icon": "fa-bezier-curve",
   "gradient": "from-violet-500 via-indigo-500 to-cyan-400",
   "keywords": "catch bounce relay orbs paddle juggle reflex arcade snack"
+ },
+ {
+  "slug": "neon-keys",
+  "title": "Neon Keys",
+  "tagline": "Tap the glowing tiles in order — never the empty lane.",
+  "category": "Skill",
+  "icon": "fa-music",
+  "gradient": "from-indigo-500 via-purple-500 to-pink-500",
+  "keywords": "piano tiles music rhythm tap keys notes melody speed reflex"
+ },
+ {
+  "slug": "reversi",
+  "title": "Reversi",
+  "tagline": "Flip your opponent's discs and own the board.",
+  "category": "Strategy",
+  "icon": "fa-circle-half-stroke",
+  "gradient": "from-emerald-400 via-teal-500 to-green-600",
+  "keywords": "reversi othello discs flip board ai two player strategy classic"
+ },
+ {
+  "slug": "drop-four",
+  "title": "Drop Four",
+  "tagline": "Drop discs, line up four, block the computer.",
+  "category": "Strategy",
+  "icon": "fa-grip",
+  "gradient": "from-rose-500 via-orange-500 to-yellow-500",
+  "keywords": "four in a row connect line up drop discs columns ai two player strategy"
+ },
+ {
+  "slug": "target-rush",
+  "title": "Target Rush",
+  "tagline": "Hit shrinking targets fast — a 30-second aim test.",
+  "category": "Skill",
+  "icon": "fa-crosshairs",
+  "gradient": "from-rose-400 via-pink-500 to-red-600",
+  "keywords": "aim trainer targets click accuracy mouse tap reflex speed shoot"
+ },
+ {
+  "slug": "echo-pads",
+  "title": "Echo Pads",
+  "tagline": "Watch the pattern, then play it back. How long can you go?",
+  "category": "Skill",
+  "icon": "fa-table-cells-large",
+  "gradient": "from-sky-400 via-blue-500 to-violet-600",
+  "keywords": "memory sequence pattern repeat pads colors sounds simon brain"
  }
 ]
