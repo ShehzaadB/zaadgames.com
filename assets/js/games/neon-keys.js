@@ -4,7 +4,8 @@
   var root = document.getElementById("game-root")
   if (!root) return
 
-  // Logical resolution (2:3 portrait); the canvas scales to fit.
+  // Logical width is fixed; the logical height follows the canvas's shape so the
+  // board fills a phone screen in full-screen play. Four rows are always visible.
   var W = 320, H = 480, LANES = 4, LW = W / LANES, RH = H / 4
   var CLASSIC_TILES = 50
   var KEYS = { KeyD: 0, KeyF: 1, KeyJ: 2, KeyK: 3, Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Numpad1: 0, Numpad2: 1, Numpad3: 2, Numpad4: 3 }
@@ -13,6 +14,8 @@
   var MODES = { classic: "Classic", endless: "Endless" }
   var bests = { classic: Zaad.best("neon-keys-classic", true), endless: Zaad.best("neon-keys-endless") }
   var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches
+  // Floating buttons shown only in full-screen play, clear of the phone's notch.
+  var CHROME = "display:none;position:absolute;z-index:5;top:12px;top:calc(env(safe-area-inset-top, 0px) + 10px);width:44px;height:44px;border-radius:999px;color:#e9e7ff;background:rgba(20,17,42,0.7);border:1px solid rgba(167,139,250,0.35);"
 
   // A public-domain melody (Beethoven, "Ode to Joy"); each tile plays the next note.
   var MELODY = [64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 64, 62, 62,
@@ -25,14 +28,17 @@
     '  <div class="flex flex-wrap items-center gap-2">' +
     '    <div class="seg">' + Object.keys(MODES).map(function (k) { return '<button type="button" data-mode="' + k + '" aria-pressed="false">' + MODES[k] + "</button>" }).join("") + "</div>" +
     '    <button type="button" id="nk-sound" class="btn btn-ghost btn-icon ml-auto" aria-label="Mute sound" title="Sound"><i class="fa-solid fa-volume-high"></i></button>' +
+    '    <button type="button" id="nk-full" class="btn btn-ghost btn-icon" aria-label="Play full screen" title="Full screen"><i class="fa-solid fa-expand"></i></button>' +
     "  </div>" +
     '  <div class="flex flex-wrap items-stretch gap-2">' +
          Zaad.stat("Tiles", "nk-score", "[&>span:last-child]:text-primary") +
     '    <div class="stat"><span id="nk-mlabel">Time</span><span id="nk-meta">0.00</span></div>' +
          Zaad.bestStat("nk-best") +
     "  </div>" +
-    '  <div id="nk-board" class="relative mx-auto w-full overflow-hidden rounded-2xl border border-border select-none" style="max-width:420px;max-width:min(420px,max(260px,calc((100svh - 260px) * 0.6667)))">' +
-    '    <canvas class="block aspect-[2/3] w-full touch-none" role="img" aria-label="Neon Keys game area"></canvas>' +
+    '  <div id="nk-stage" class="relative mx-auto w-full overflow-hidden rounded-2xl border border-border select-none">' +
+    '    <canvas class="block touch-none" role="img" aria-label="Neon Keys game area"></canvas>' +
+    '    <button type="button" id="nk-exit" class="btn btn-icon" aria-label="Exit full screen" style="' + CHROME + 'left:12px"><i class="fa-solid fa-xmark"></i></button>' +
+    '    <button type="button" id="nk-pause" class="btn btn-icon" aria-label="Pause" style="' + CHROME + 'right:12px"><i class="fa-solid fa-pause"></i></button>' +
     '    <div class="overlay" id="nk-overlay"></div>' +
     "  </div>" +
     "</div>"
@@ -41,6 +47,9 @@
   var ctx = canvas.getContext("2d")
   var overlay = document.getElementById("nk-overlay")
   var soundBtn = document.getElementById("nk-sound")
+  var stage = document.getElementById("nk-stage")
+  var fullBtn = document.getElementById("nk-full"), exitBtn = document.getElementById("nk-exit"), pauseBtn = document.getElementById("nk-pause")
+  var immersive = false, bgGrad = null
 
   var mode = "classic", status = "idle", raf = 0, prev = 0
   var rows, next, scroll, target, elapsed, speed, effects, failCell, failAt, noteIdx, muted = false
@@ -74,6 +83,14 @@
     }
     if (actx.state === "suspended") actx.resume()
     return actx
+  }
+
+  // Mobile browsers only allow sound after a tap, so warm the audio up on Start.
+  function unlockAudio() {
+    var a = audio()
+    if (!a) return
+    var b = a.createBuffer(1, 1, 22050), src = a.createBufferSource()
+    src.buffer = b; src.connect(a.destination); src.start(0)
   }
 
   function tone(freq, type, vol, dur, at) {
@@ -140,6 +157,7 @@
     failCell = { lane: lane, row: rowIdx }
     failAt = performance.now()
     playFail()
+    if (navigator.vibrate) try { navigator.vibrate(120) } catch (e) {}
     // Bring the cell into full view so the mistake is obvious.
     target = rowIdx * RH
     var b = bests[mode], score = mode === "classic" ? null : next
@@ -149,7 +167,7 @@
       var msg = mode === "classic"
         ? 'You cleared <strong class="text-foreground">' + next + "</strong> of " + CLASSIC_TILES + " tiles."
         : 'You played <strong class="text-foreground">' + next + "</strong> tile" + (next === 1 ? "" : "s") + (record ? " — new personal best!" : ".")
-      showOverlay(lane === rows[rowIdx].lane ? "Too slow" : "Wrong key", msg, "Try again", "fa-rotate-right", ready)
+      endScreen(lane === rows[rowIdx].lane ? "Too slow" : coarse ? "Missed!" : "Wrong key", msg)
     }, 900)
   }
 
@@ -160,7 +178,7 @@
     playWin()
     hud()
     setTimeout(function () {
-      showOverlay("Cleared!", "All " + CLASSIC_TILES + ' tiles in <strong class="text-foreground">' + t.toFixed(2) + "s</strong>" + (record ? " — new personal best!" : "."), "Play again", "fa-rotate-right", ready)
+      endScreen("Cleared!", "All " + CLASSIC_TILES + ' tiles in <strong class="text-foreground">' + t.toFixed(2) + "s</strong>" + (record ? " — new personal best!" : "."))
     }, 700)
   }
 
@@ -201,9 +219,11 @@
   function draw() {
     var s = canvas.width / W
     ctx.setTransform(s, 0, 0, s, 0, 0)
-    var bg = ctx.createLinearGradient(0, 0, 0, H)
-    bg.addColorStop(0, "#14112a"); bg.addColorStop(1, "#0b0a14")
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H)
+    if (!bgGrad) {
+      bgGrad = ctx.createLinearGradient(0, 0, 0, H)
+      bgGrad.addColorStop(0, "#14112a"); bgGrad.addColorStop(1, "#0b0a14")
+    }
+    ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H)
 
     // Lane dividers and row lines that scroll with the board
     ctx.fillStyle = "rgba(167,139,250,0.14)"
@@ -261,6 +281,17 @@
       }
       ctx.globalAlpha = 1
     })
+
+    // Big score at the top, like an app
+    if (status !== "idle") {
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"
+      ctx.font = "700 40px Geist, system-ui, sans-serif"
+      ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillText(String(next), W / 2 + 1, 52)
+      ctx.fillStyle = "#f5f3ff"; ctx.fillText(String(next), W / 2, 50)
+      ctx.font = "600 13px Geist Mono, ui-monospace, monospace"
+      ctx.fillStyle = "rgba(233,231,255,0.7)"
+      ctx.fillText(mode === "classic" ? elapsed.toFixed(2) + "s" : (status === "running" ? speed : endlessSpeed()).toFixed(1) + " tiles/s", W / 2, 80)
+    }
   }
 
   function drawTile(row, i, x, y) {
@@ -274,12 +305,17 @@
       return
     }
     var due = i === next && status !== "over"
-    ctx.shadowColor = row.color; ctx.shadowBlur = due ? 22 : 10
-    var g = ctx.createLinearGradient(x, y, x, y + RH)
-    g.addColorStop(0, due ? "#3b2f73" : "#2a2350"); g.addColorStop(1, due ? "#5b47b8" : "#3a3070")
-    ctx.fillStyle = g
+    // Cheap glow (canvas shadowBlur is slow on phones): a soft halo behind the tile
+    ctx.globalAlpha = due ? 0.35 : 0.14
+    ctx.fillStyle = row.color
+    rr(x + pad - 2, y + pad - 2, w + 4, h + 4, 12); ctx.fill()
+    ctx.globalAlpha = 1
+    ctx.fillStyle = due ? "#4a3b94" : "#2e2758"
     rr(x + pad, y + pad, w, h, 10); ctx.fill()
-    ctx.shadowBlur = 0
+    ctx.globalAlpha = due ? 0.35 : 0.2
+    ctx.fillStyle = row.color
+    rr(x + pad, y + pad + h * 0.55, w, h * 0.45, 10); ctx.fill()
+    ctx.globalAlpha = 1
     ctx.strokeStyle = row.color; ctx.globalAlpha = due ? 1 : 0.55; ctx.lineWidth = due ? 2 : 1.5
     rr(x + pad, y + pad, w, h, 10); ctx.stroke()
     ctx.globalAlpha = 1; ctx.lineWidth = 1
@@ -324,28 +360,97 @@
   function pause() {
     if (status !== "running") return
     status = "paused"
+    showPaused()
+  }
+
+  function showPaused() {
     showOverlay("Paused", "Take a breath — the board waits for you.", "Resume", "fa-play", function () {
       overlay.classList.add("hidden")
       // Resume in "ready" so the clock restarts with the next tap, not before.
       status = "ready"
-    })
+    }, exitAction().concat([["Restart", "fa-rotate-right", begin, false]]))
   }
 
-  function showOverlay(title, text, label, icon, action) {
+  // actions: [[label, icon, fn, primary]]; withModes adds the Classic/Endless switch.
+  function showOverlay(title, text, label, icon, action, extra, withModes) {
+    var actions = [[label, icon, action, true]].concat(extra || [])
     overlay.innerHTML =
       '<div class="flex flex-col items-center gap-3"><p class="font-heading text-2xl font-bold">' + title + "</p>" +
       '<p class="max-w-xs text-sm text-muted-foreground">' + text + "</p>" +
-      '<button type="button" class="btn btn-primary btn-lg"><i class="fa-solid ' + icon + '"></i> ' + label + "</button></div>"
-    overlay.querySelector("button").addEventListener("click", action)
+      (withModes ? '<div class="seg">' + Object.keys(MODES).map(function (k) { return '<button type="button" data-omode="' + k + '" aria-pressed="' + (k === mode) + '">' + MODES[k] + "</button>" }).join("") + "</div>" : "") +
+      actions.map(function (a, k) { return '<button type="button" data-act="' + k + '" class="btn ' + (a[3] ? "btn-primary btn-lg" : "btn-outline") + '"><i class="fa-solid ' + a[1] + '"></i> ' + a[0] + "</button>" }).join("") +
+      "</div>"
+    actions.forEach(function (a, k) { overlay.querySelector('[data-act="' + k + '"]').addEventListener("click", a[2]) })
+    overlay.querySelectorAll("[data-omode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-omode")) }) })
     overlay.classList.remove("hidden")
+  }
+
+  function exitAction() { return immersive ? [["Exit full screen", "fa-compress", exitImmersive, false]] : [] }
+
+  function endScreen(title, msg) {
+    showOverlay(title, msg, "Try again", "fa-rotate-right", begin, exitAction(), true)
+  }
+
+  // Start (or restart) a run; phones jump into full-screen play.
+  function begin() {
+    unlockAudio()
+    if (coarse && !immersive) enterImmersive()
+    ready()
   }
 
   function intro() {
     var how = mode === "classic"
       ? "Tap the " + CLASSIC_TILES + " glowing tiles in order as fast as you can. Hit an empty lane and it's over."
       : "Tiles keep falling, faster and faster. Tap each one before it slips past the bottom."
-    showOverlay("Neon Keys · " + MODES[mode], how + (coarse ? "" : " Keys: D F J K."), "Start", "fa-play", ready)
+    showOverlay("Neon Keys", how + (coarse ? "" : " Keys: D F J K."), "Start", "fa-play", begin, exitAction(), true)
   }
+
+  /* ---------- Full-screen play ---------- */
+  // A fixed layer that covers the page works everywhere (including iPhone, which has no
+  // fullscreen API for pages); where the browser supports real fullscreen we use it too.
+  function layout() {
+    if (immersive) {
+      stage.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:60;margin:0;max-width:none;border:0;border-radius:0;background:#0b0a14;display:flex;justify-content:center;align-items:stretch;overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none"
+      canvas.style.cssText = "height:100%;width:100%;max-width:75vh;max-width:75dvh"
+    } else {
+      stage.style.cssText = "max-width:420px;max-width:min(420px,max(260px,calc((100svh - 260px) * 0.6667)));-webkit-touch-callout:none"
+      canvas.style.cssText = "width:100%;aspect-ratio:2/3"
+    }
+    exitBtn.style.display = pauseBtn.style.display = immersive ? "grid" : "none"
+    exitBtn.style.placeItems = pauseBtn.style.placeItems = "center"
+    document.documentElement.style.overflow = immersive ? "hidden" : ""
+    document.body.style.overflow = immersive ? "hidden" : ""
+    fullBtn.querySelector("i").className = "fa-solid " + (immersive ? "fa-compress" : "fa-expand")
+  }
+
+  function enterImmersive() {
+    if (immersive) return
+    immersive = true
+    layout()
+    if (stage.requestFullscreen && !document.fullscreenElement) {
+      var pr = stage.requestFullscreen({ navigationUI: "hide" })
+      if (pr && pr.then) pr.then(function () {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock("portrait").catch(function () {})
+      }).catch(function () {})
+    }
+    if (status === "idle" || status === "over") intro()
+  }
+
+  function exitImmersive() {
+    if (!immersive) return
+    if (status === "running") pause()
+    immersive = false
+    layout()
+    if (document.fullscreenElement === stage && document.exitFullscreen) document.exitFullscreen().catch(function () {})
+    if (status === "over" || status === "idle") intro()
+    else if (status === "paused") showPaused()
+    if (stage.scrollIntoView) stage.scrollIntoView({ block: "center" })
+  }
+
+  document.addEventListener("fullscreenchange", function () {
+    // Leaving browser fullscreen (Esc, back gesture) also leaves full-screen play.
+    if (!document.fullscreenElement && immersive) exitImmersive()
+  })
 
   function setMode(m) {
     mode = m
@@ -364,6 +469,10 @@
     soundBtn.querySelector("i").className = "fa-solid " + (muted ? "fa-volume-xmark" : "fa-volume-high")
     soundBtn.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound")
   })
+
+  fullBtn.addEventListener("click", function () { if (immersive) exitImmersive(); else enterImmersive() })
+  exitBtn.addEventListener("click", exitImmersive)
+  pauseBtn.addEventListener("click", pause)
 
   canvas.addEventListener("pointerdown", function (e) {
     if (status !== "ready" && status !== "running") return
@@ -385,17 +494,26 @@
     } else if ((e.code === "Space" || e.code === "KeyP" || e.code === "Escape") && status === "running") {
       e.preventDefault()
       pause()
+    } else if (e.code === "Escape" && immersive && !document.fullscreenElement) {
+      exitImmersive()
     }
   })
   document.addEventListener("visibilitychange", function () { if (document.hidden) pause() })
 
   new ResizeObserver(function () {
-    var dpr = window.devicePixelRatio || 1
-    canvas.width = Math.round(canvas.clientWidth * dpr)
-    canvas.height = Math.round(canvas.clientWidth * (H / W) * dpr)
+    var cw = canvas.clientWidth, ch = canvas.clientHeight
+    if (!cw || !ch) return
+    var dpr = Math.min(2, window.devicePixelRatio || 1)
+    var newH = Math.max(360, W * (ch / cw)), k = newH / H
+    // Keep the board where it was when the shape changes (e.g. entering full screen).
+    if (rows) { scroll *= k; target *= k; effects = [] }
+    H = newH; RH = H / 4; bgGrad = null
+    canvas.width = Math.round(cw * dpr)
+    canvas.height = Math.round(ch * dpr)
     draw()
   }).observe(canvas)
 
+  layout()
   setMode("classic")
   prev = performance.now()
   raf = requestAnimationFrame(loop)
