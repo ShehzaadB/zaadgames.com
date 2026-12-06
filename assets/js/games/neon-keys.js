@@ -3,6 +3,7 @@
   "use strict"
   var root = document.getElementById("game-root")
   if (!root) return
+  root.setAttribute("data-fs", "own") // has its own full-screen mode
 
   // Logical width is fixed; the logical height follows the canvas's shape so the
   // board fills a phone screen in full-screen play. Four rows are always visible.

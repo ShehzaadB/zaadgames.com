@@ -84,21 +84,71 @@
   })
   $$(".in-feed").forEach(function (el) { if (!$(".ad-slot", el)) el.remove() })
 
-  /* ---------- Fullscreen game frame ---------- */
+  /* ---------- Full-screen play ----------
+     The game frame covers the whole screen: a fixed layer over the page (this is
+     all iPhone allows, as it has no fullscreen API for pages), plus real browser
+     fullscreen where it exists. On phones the first tap in a game turns it on.
+     Games opt out of the automatic part with data-fs on #game-root:
+     "own" (the game has its own full-screen mode) or "manual" (button only). */
   var fsBtn = $("[data-fullscreen]")
   var frame = $("#game-frame")
-  if (fsBtn && frame && frame.requestFullscreen) {
+  var gameRoot = $("#game-root")
+  if (fsBtn && frame && gameRoot) {
+    var immersive = false, optedOut = false
+    var phone = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches) && Math.min(screen.width, screen.height) < 600
+
+    var setImmersive = function (on) {
+      if (on === immersive) return
+      immersive = on
+      frame.style.cssText = on
+        ? "position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:60;margin:0;border:0;border-radius:0;box-shadow:none;" +
+          "background:var(--background);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;" +
+          "padding:calc(env(safe-area-inset-top, 0px) + 60px) 12px calc(env(safe-area-inset-bottom, 0px) + 16px)"
+        : ""
+      // Centre the game vertically, but let tall games scroll from the top.
+      gameRoot.style.margin = on ? "auto 0" : ""
+      gameRoot.style.paddingTop = on ? "0" : ""
+      fsBtn.style.cssText = on
+        ? "position:fixed;top:calc(env(safe-area-inset-top, 0px) + 10px);right:12px;z-index:61;width:44px;height:44px;border-radius:999px;background:var(--muted)"
+        : ""
+      fsBtn.querySelector("i").className = "fa-solid " + (on ? "fa-xmark" : "fa-expand")
+      fsBtn.setAttribute("aria-label", on ? "Exit full screen" : "Play full screen")
+      fsBtn.setAttribute("title", on ? "Exit full screen" : "Full screen")
+      document.documentElement.style.overflow = on ? "hidden" : ""
+      document.body.style.overflow = on ? "hidden" : ""
+      if (on && frame.requestFullscreen && !document.fullscreenElement) {
+        var req = frame.requestFullscreen({ navigationUI: "hide" })
+        if (req && req.catch) req.catch(function () {})
+      } else if (!on && document.fullscreenElement === frame && document.exitFullscreen) {
+        var ex = document.exitFullscreen()
+        if (ex && ex.catch) ex.catch(function () {})
+      }
+      if (!on) frame.scrollIntoView({ block: "start" })
+      // Some games size themselves on window resize rather than watching their canvas.
+      try { window.dispatchEvent(new Event("resize")) } catch (e) {}
+    }
+
     fsBtn.addEventListener("click", function () {
-      if (document.fullscreenElement) document.exitFullscreen()
-      else frame.requestFullscreen()
+      if (immersive) optedOut = true
+      setImmersive(!immersive)
     })
     document.addEventListener("fullscreenchange", function () {
-      var on = document.fullscreenElement === frame
-      fsBtn.querySelector("i").className = "fa-solid " + (on ? "fa-compress" : "fa-expand")
-      fsBtn.setAttribute("aria-label", on ? "Exit fullscreen" : "Fullscreen")
+      // Leaving browser fullscreen (Esc, back gesture) leaves full-screen play too.
+      if (!document.fullscreenElement && immersive) { optedOut = true; setImmersive(false) }
     })
-  } else if (fsBtn) {
-    fsBtn.remove()
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && immersive && !document.fullscreenElement) { optedOut = true; setImmersive(false) }
+    })
+
+    // Phones: the first tap inside the game goes full screen. The switch waits until the
+    // tap has been handled, so the layout change can't redirect it to another spot.
+    var auto = function () {
+      var mode = gameRoot.getAttribute("data-fs")
+      if (phone && !immersive && !optedOut && mode !== "own" && mode !== "manual") setImmersive(true)
+    }
+    gameRoot.addEventListener("click", function () { setTimeout(auto, 0) }, true)
+    // Some games cancel the tap's click (swipe controls); catch those taps too.
+    gameRoot.addEventListener("touchend", function () { setTimeout(auto, 80) }, true)
   }
 
   /* ---------- Search (shared matcher) ---------- */

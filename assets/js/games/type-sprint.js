@@ -3,6 +3,7 @@
   "use strict"
   var root = document.getElementById("game-root")
   if (!root) return
+  root.setAttribute("data-fs", "manual") // typing needs the on-screen keyboard; full screen stays opt-in
 
   var WORDS = ("the be of and a to in he have it that for they with as not on she at by this we you do but from or which one would all " +
     "will there say who make when can more if no man out other so what time up go about than into could state only new year some take " +
