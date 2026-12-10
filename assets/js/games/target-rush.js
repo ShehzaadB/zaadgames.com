@@ -5,6 +5,8 @@
   if (!root) return
 
   var W = 480, H = 360, ROUND = 30, R = 28
+  var portrait = Zaad.phoneAspect(74)
+  if (portrait) H = Math.round(W / portrait)
   var COLORS = ["#a78bfa", "#38bdf8", "#34d399", "#f472b6"]
   var best = Zaad.best("target-rush")
 
@@ -14,7 +16,7 @@
          Zaad.stat("Score", "tr-score", "[&>span:last-child]:text-primary") + Zaad.stat("Time", "tr-time") + Zaad.stat("Accuracy", "tr-acc") + Zaad.stat("Combo", "tr-combo") + Zaad.bestStat("tr-best") +
     "  </div>" +
     '  <div class="relative w-full overflow-hidden rounded-2xl border border-border select-none">' +
-    '    <canvas class="block aspect-[4/3] w-full touch-none" style="cursor:crosshair" role="img" aria-label="Target Rush play area"></canvas>' +
+    '    <canvas class="block w-full touch-none" style="cursor:crosshair;aspect-ratio:' + W + "/" + H + '" role="img" aria-label="Target Rush play area"></canvas>' +
     '    <div class="overlay" id="tr-overlay"></div>' +
     "  </div>" +
     "</div>"
@@ -133,9 +135,11 @@
 
     targets.forEach(function (t) {
       var r = radius(t)
-      ctx.shadowColor = t.color; ctx.shadowBlur = 16
-      ctx.fillStyle = "rgba(20,17,42,0.9)"; ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, Math.PI * 2); ctx.fill()
-      ctx.shadowBlur = 0
+      // Soft halo instead of shadowBlur, which is slow on phones
+      ctx.globalAlpha = 0.25; ctx.fillStyle = t.color
+      ctx.beginPath(); ctx.arc(t.x, t.y, r + 8, 0, Math.PI * 2); ctx.fill()
+      ctx.globalAlpha = 1
+      ctx.fillStyle = "rgba(20,17,42,0.95)"; ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, Math.PI * 2); ctx.fill()
       ctx.strokeStyle = t.color; ctx.lineWidth = 3
       ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, Math.PI * 2); ctx.stroke()
       ctx.lineWidth = 2; ctx.globalAlpha = 0.7
@@ -231,12 +235,13 @@
   document.addEventListener("visibilitychange", function () { if (document.hidden) pause() })
 
   new ResizeObserver(function () {
-    var dpr = window.devicePixelRatio || 1
+    var dpr = Math.min(2, window.devicePixelRatio || 1)
     canvas.width = Math.round(canvas.clientWidth * dpr)
     canvas.height = Math.round(canvas.clientWidth * (H / W) * dpr)
     draw()
   }).observe(canvas)
 
+  Zaad.fit(canvas.parentElement, W / H)
   reset()
   draw()
   showOverlay("Target Rush", ROUND + " seconds. Hit each target before it shrinks away — faster hits score more, and every 5 in a row raises your multiplier. Missed shots break the combo.", "Start", "fa-play", start)

@@ -6,8 +6,13 @@
 
   // Logical resolution; the canvas scales to fit.
   var COLS = 10, W = 360, H = 540
+  // On a phone held upright, the field matches the screen's shape.
+  var portrait = Zaad.phoneAspect(114)
+  if (portrait) H = Math.round(W / portrait)
   var R = W / (2 * COLS + 1)            // bubble radius
   var ROW_H = R * Math.sqrt(3)          // hex row spacing
+  // A taller field starts with a few more rows, so the challenge stays the same.
+  var EXTRA_ROWS = Math.max(0, Math.round(((H - 540) / ROW_H) * 0.5))
   var SHOOT_Y = H - 46, LOSE_Y = SHOOT_Y - R * 2.6
   var SPEED = 820, MISSES_PER_DROP = 6
   var COLORS = ["#f43f5e", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#14b8a6"]
@@ -19,7 +24,7 @@
          Zaad.stat("Score", "bb-score", "[&>span:last-child]:text-primary") + Zaad.stat("Level", "bb-level") + Zaad.bestStat("bb-best") +
     "  </div>" +
     '  <div class="relative w-full overflow-hidden rounded-2xl border border-border">' +
-    '    <canvas class="block aspect-[2/3] w-full cursor-crosshair touch-none" role="img" aria-label="Bubble Burst game area"></canvas>' +
+    '    <canvas class="block w-full cursor-crosshair touch-none" style="aspect-ratio:' + W + "/" + H + '" role="img" aria-label="Bubble Burst game area"></canvas>' +
     '    <div class="overlay" id="bb-overlay"></div>' +
     "  </div>" +
     '  <p class="text-center text-xs text-muted-foreground">Aim with the mouse or your finger and release to shoot. Tap the small bubble (or press Space) to swap.</p>' +
@@ -59,7 +64,7 @@
   }
 
   function setupLevel() {
-    var rows = Math.min(9, 4 + level), nColors = Math.min(6, 3 + Math.floor((level + 1) / 2))
+    var rows = Math.min(9, 4 + level) + EXTRA_ROWS, nColors = Math.min(6, 3 + Math.floor((level + 1) / 2))
     parity = 0
     grid = []
     for (var r = 0; r < rows; r++) grid.push(makeRow(r, nColors))
@@ -360,12 +365,13 @@
   })
 
   new ResizeObserver(function () {
-    var dpr = window.devicePixelRatio || 1
+    var dpr = Math.min(2, window.devicePixelRatio || 1)
     canvas.width = Math.round(canvas.clientWidth * dpr)
     canvas.height = Math.round(canvas.clientWidth * (H / W) * dpr)
     draw()
   }).observe(canvas)
 
+  Zaad.fit(canvas.parentElement, W / H)
   score = 0; level = 1; effects = []
   setupLevel()
   draw()

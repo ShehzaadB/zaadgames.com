@@ -4,11 +4,17 @@
   var root = document.getElementById("game-root")
   if (!root) return
 
-  // Logical resolution; the canvas scales to fit.
-  var W = 480, H = 360, FLOOR = 322, PAD_Y = 300
+  // Logical resolution; the canvas scales to fit. On a phone held upright the field is
+  // taller: everything on the ground stays at the bottom and the orbs arc higher.
+  var W = 480, H = 360
+  var portrait = Zaad.phoneAspect(146)
+  if (portrait) H = Math.round(W / portrait)
+  var EXTRA = H - 360
+  var FLOOR = H - 38, PAD_Y = H - 60
   var HOPS = [150, 232, 314]               // landing spots on the paddle line (3 bounces)
-  var GOAL = { x: 404, y: 262 }            // receiver ring
-  var EMIT = { x: 52, y: 96 }              // emitter port
+  var GOAL = { x: 404, y: H - 98 }         // receiver ring
+  var EMIT = { x: 52, y: 96 + EXTRA * 0.45 } // emitter port
+  var ARC_FIRST = 46 + EXTRA * 0.2, ARC = 104 + EXTRA * 0.45
   var PAD_HALF = 42, CATCH = 10, PAD_MIN = 96, PAD_MAX = 368, PAD_SPEED = 500
   var COLORS = ["#a78bfa", "#38bdf8", "#34d399", "#fbbf24", "#f472b6"]
   var best = Zaad.best("bounce-relay")
@@ -21,7 +27,7 @@
          Zaad.bestStat("br-best") +
     "  </div>" +
     '  <div class="relative w-full overflow-hidden rounded-2xl border border-border">' +
-    '    <canvas class="block aspect-[4/3] w-full touch-none" role="img" aria-label="Bounce Relay game area"></canvas>' +
+    '    <canvas class="block w-full touch-none" style="aspect-ratio:' + W + "/" + H + '" role="img" aria-label="Bounce Relay game area"></canvas>' +
     '    <div class="overlay" id="br-overlay"></div>' +
     "  </div>" +
     '  <div class="grid grid-cols-2 gap-3 sm:hidden">' +
@@ -49,7 +55,7 @@
     return {
       x0: it.hop === 0 ? EMIT.x : HOPS[it.hop - 1], y0: it.hop === 0 ? EMIT.y : PAD_Y,
       x1: last ? GOAL.x : HOPS[it.hop], y1: last ? GOAL.y : PAD_Y,
-      h: it.hop === 0 ? 46 : 104,
+      h: it.hop === 0 ? ARC_FIRST : ARC,
     }
   }
 
@@ -96,7 +102,7 @@
         goalPulse = 1
         floatText(GOAL.x, GOAL.y - 34, "+" + pts, it.gold ? "#facc15" : "#e9e7ff")
         if (it.gold && lives < 3) { lives++; floatText(GOAL.x, GOAL.y - 54, "+1 life", "#f472b6") }
-        if (delivered % 10 === 0) { level++; floatText(W / 2, 130, "Level " + level, "#a78bfa", 1.5) }
+        if (delivered % 10 === 0) { level++; floatText(W / 2, 130 + EXTRA * 0.4, "Level " + level, "#a78bfa", 1.5) }
         hud()
       } else if (Math.abs(padX - it.x) <= PAD_HALF + CATCH) {
         it.hop++
@@ -203,7 +209,7 @@
   }
 
   function drawEmitter() {
-    var x = 18, y = 56, w = 44, h = 80
+    var x = 18, y = EMIT.y - 40, w = 44, h = 80
     glowCircle(EMIT.x, EMIT.y, 34 + emitPulse * 16, "rgba(167,139,250,0.55)", 0.5 + emitPulse * 0.5)
     var g = ctx.createLinearGradient(x, y, x + w, y + h)
     g.addColorStop(0, "#2e2752"); g.addColorStop(1, "#1c1838")
@@ -360,12 +366,13 @@
   document.addEventListener("visibilitychange", function () { if (document.hidden) pause() })
 
   new ResizeObserver(function () {
-    var dpr = window.devicePixelRatio || 1
+    var dpr = Math.min(2, window.devicePixelRatio || 1)
     canvas.width = Math.round(canvas.clientWidth * dpr)
     canvas.height = Math.round(canvas.clientWidth * (H / W) * dpr)
     draw()
   }).observe(canvas)
 
+  Zaad.fit(canvas.parentElement, W / H)
   reset()
   draw()
   showOverlay("Bounce Relay", "Orbs launch from the emitter. Slide your paddle under each one to bounce it three times into the receiver.", "Start", "fa-play", start)

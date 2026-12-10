@@ -6,6 +6,11 @@
 
   // Logical resolution; the canvas scales to fit.
   var W = 360, H = 540, BLOCK_H = 26, START_W = 200, PERFECT = 5
+  // On a phone held upright, match the screen's shape so the tower fills it.
+  var portrait = Zaad.phoneAspect(74)
+  if (portrait) H = Math.round(W / portrait)
+  // How many blocks show before the camera starts rising with the tower.
+  var CAM_LEVELS = Math.max(10, Math.round((H - 280) / BLOCK_H))
   var best = Zaad.best("sky-stack")
 
   root.innerHTML =
@@ -14,7 +19,7 @@
          Zaad.stat("Height", "ss-score", "[&>span:last-child]:text-primary") + Zaad.stat("Combo", "ss-combo") + Zaad.bestStat("ss-best") +
     "  </div>" +
     '  <div class="relative w-full overflow-hidden rounded-2xl border border-border">' +
-    '    <canvas class="block aspect-[2/3] w-full cursor-pointer touch-none" role="img" aria-label="Sky Stack game area"></canvas>' +
+    '    <canvas class="block w-full cursor-pointer touch-none" style="aspect-ratio:' + W + "/" + H + '" role="img" aria-label="Sky Stack game area"></canvas>' +
     '    <div class="overlay" id="ss-overlay"></div>' +
     '    <p id="ss-perfect" class="pointer-events-none absolute inset-x-0 top-6 text-center font-heading text-xl font-bold text-white opacity-0 transition-opacity duration-300 [text-shadow:0_2px_8px_rgba(0,0,0,0.4)]">Perfect!</p>' +
     "  </div>" +
@@ -75,7 +80,7 @@
       var cutX = c.x < top.x ? c.x : right
       debris.push({ x: cutX, y: yFor(c.level), w: c.w - overlap, vy: 0, level: c.level })
     }
-    if (stack.length > 10) cameraTarget = (stack.length - 10) * BLOCK_H
+    if (stack.length > CAM_LEVELS) cameraTarget = (stack.length - CAM_LEVELS) * BLOCK_H
     nextBlock()
     hud()
   }
@@ -173,12 +178,13 @@
   })
 
   new ResizeObserver(function () {
-    var dpr = window.devicePixelRatio || 1
+    var dpr = Math.min(2, window.devicePixelRatio || 1)
     canvas.width = Math.round(canvas.clientWidth * dpr)
     canvas.height = Math.round(canvas.clientWidth * (H / W) * dpr)
     draw()
   }).observe(canvas)
 
+  Zaad.fit(canvas.parentElement, W / H)
   reset()
   draw()
   overlay.innerHTML =

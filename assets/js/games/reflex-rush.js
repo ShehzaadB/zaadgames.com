@@ -23,6 +23,9 @@
     "</div>"
 
   var panel = document.getElementById("rr-panel")
+  // On a phone held upright, the tap panel grows to fill the full-screen view.
+  var portrait = Zaad.phoneAspect(150)
+  if (portrait) Zaad.fit(panel, portrait)
   var againBtn = document.getElementById("rr-again")
   var GRADIENTS = {
     idle: "from-indigo-500 to-violet-600", waiting: "from-rose-500 to-red-600", go: "from-emerald-400 to-green-600",

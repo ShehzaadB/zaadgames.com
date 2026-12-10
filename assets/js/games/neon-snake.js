@@ -4,7 +4,10 @@
   var root = document.getElementById("game-root")
   if (!root) return
 
-  var GRID = 20
+  // 20 columns; on a phone held upright the board gains rows to fill the screen.
+  var COLS = 20, ROWS = 20
+  var portrait = Zaad.phoneAspect(74)
+  if (portrait) ROWS = Math.max(20, Math.min(36, Math.round(COLS / portrait)))
   var DIRS = {
     ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1],
     ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0],
@@ -36,13 +39,14 @@
 
   function randomFood(snake) {
     for (;;) {
-      var p = { x: Math.floor(Math.random() * GRID), y: Math.floor(Math.random() * GRID) }
+      var p = { x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS) }
       if (!snake.some(function (q) { return q.x === p.x && q.y === p.y })) return p
     }
   }
 
   function reset() {
-    var snake = [{ x: 9, y: 10 }, { x: 8, y: 10 }, { x: 7, y: 10 }]
+    var mid = Math.floor(ROWS / 2)
+    var snake = [{ x: 9, y: mid }, { x: 8, y: mid }, { x: 7, y: mid }]
     s = { snake: snake, dir: { x: 1, y: 0 }, queue: [], food: randomFood(snake), score: 0 }
     hud()
   }
@@ -55,36 +59,30 @@
   }
 
   function draw() {
-    var size = canvas.width, cell = size / GRID
+    var cell = canvas.width / COLS, w = canvas.width, h = cell * ROWS
     ctx.fillStyle = "#0b0a14"
-    ctx.fillRect(0, 0, size, size)
-    ctx.strokeStyle = "rgba(255,255,255,0.04)"
-    ctx.lineWidth = 1
-    for (var i = 1; i < GRID; i++) {
-      ctx.beginPath()
-      ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, size)
-      ctx.moveTo(0, i * cell); ctx.lineTo(size, i * cell)
-      ctx.stroke()
-    }
-    ctx.shadowBlur = cell
-    ctx.shadowColor = "#f472b6"
+    ctx.fillRect(0, 0, w, canvas.height)
+    ctx.fillStyle = "rgba(255,255,255,0.04)"
+    for (var i = 1; i < COLS; i++) ctx.fillRect(Math.round(i * cell), 0, 1, h)
+    for (var j = 1; j < ROWS; j++) ctx.fillRect(0, Math.round(j * cell), w, 1)
+    // Glows are drawn as soft halos: canvas shadowBlur is too slow on phones.
+    var fx = (s.food.x + 0.5) * cell, fy = (s.food.y + 0.5) * cell
+    ctx.fillStyle = "rgba(244,114,182,0.22)"
+    ctx.beginPath(); ctx.arc(fx, fy, cell * 0.7, 0, Math.PI * 2); ctx.fill()
     ctx.fillStyle = "#f472b6"
-    ctx.beginPath()
-    ctx.arc((s.food.x + 0.5) * cell, (s.food.y + 0.5) * cell, cell * 0.32, 0, Math.PI * 2)
-    ctx.fill()
+    ctx.beginPath(); ctx.arc(fx, fy, cell * 0.32, 0, Math.PI * 2); ctx.fill()
 
-    ctx.shadowColor = "#34d399"
-    var pad = cell * 0.1
+    var pad = cell * 0.1, head = s.snake[0]
+    ctx.fillStyle = "rgba(52,211,153,0.2)"
+    ctx.beginPath(); ctx.arc((head.x + 0.5) * cell, (head.y + 0.5) * cell, cell * 0.85, 0, Math.PI * 2); ctx.fill()
     s.snake.forEach(function (p, i) {
       var t = 1 - i / (s.snake.length + 4)
-      ctx.shadowBlur = i === 0 ? cell : cell * 0.4
       ctx.fillStyle = "rgba(52, 211, 153, " + (0.35 + t * 0.65) + ")"
       ctx.beginPath()
       if (ctx.roundRect) ctx.roundRect(p.x * cell + pad, p.y * cell + pad, cell - pad * 2, cell - pad * 2, cell * 0.25)
       else ctx.rect(p.x * cell + pad, p.y * cell + pad, cell - pad * 2, cell - pad * 2)
       ctx.fill()
     })
-    ctx.shadowBlur = 0
   }
 
   function turn(d) {
@@ -97,7 +95,7 @@
   function step() {
     if (s.queue.length) s.dir = s.queue.shift()
     var head = { x: s.snake[0].x + s.dir.x, y: s.snake[0].y + s.dir.y }
-    var hitWall = head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID
+    var hitWall = head.x < 0 || head.y < 0 || head.x >= COLS || head.y >= ROWS
     var eats = head.x === s.food.x && head.y === s.food.y
     var body = eats ? s.snake : s.snake.slice(0, -1)
     var hitSelf = body.some(function (p) { return p.x === head.x && p.y === head.y })
@@ -189,11 +187,12 @@
   })
 
   new ResizeObserver(function () {
-    var dpr = window.devicePixelRatio || 1
+    var dpr = Math.min(2, window.devicePixelRatio || 1)
     canvas.width = Math.round(canvas.clientWidth * dpr)
-    canvas.height = Math.round(canvas.clientWidth * dpr)
+    canvas.height = Math.round(canvas.clientWidth * (ROWS / COLS) * dpr)
     draw()
   }).observe(canvas)
+  Zaad.fit(board, COLS / ROWS)
 
   reset()
   draw()

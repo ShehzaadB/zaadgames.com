@@ -161,5 +161,95 @@ window.ZAAD_GAMES = [
   "icon": "fa-table-cells-large",
   "gradient": "from-sky-400 via-blue-500 to-violet-600",
   "keywords": "memory sequence pattern repeat pads colors sounds simon brain"
+ },
+ {
+  "slug": "mine-grid",
+  "title": "Mine Grid",
+  "tagline": "Clear the grid without touching a single hidden mine.",
+  "category": "Puzzle",
+  "icon": "fa-bomb",
+  "gradient": "from-rose-500 via-slate-700 to-zinc-900",
+  "keywords": "minesweeper mines bombs flags logic grid numbers puzzle classic"
+ },
+ {
+  "slug": "slide-puzzle",
+  "title": "Slide Puzzle",
+  "tagline": "Slide the numbered tiles back into order.",
+  "category": "Puzzle",
+  "icon": "fa-puzzle-piece",
+  "gradient": "from-sky-500 via-indigo-500 to-violet-600",
+  "keywords": "15 puzzle sliding tiles numbers order 8 puzzle brain classic"
+ },
+ {
+  "slug": "code-breaker",
+  "title": "Code Breaker",
+  "tagline": "Crack the hidden colour code using clever clues.",
+  "category": "Puzzle",
+  "icon": "fa-key",
+  "gradient": "from-fuchsia-500 via-pink-500 to-orange-500",
+  "keywords": "code breaker mastermind colours pegs deduction logic guess puzzle"
+ },
+ {
+  "slug": "checkers",
+  "title": "Checkers",
+  "tagline": "Jump, capture and crown your way to victory.",
+  "category": "Strategy",
+  "icon": "fa-chess-board",
+  "gradient": "from-rose-500 via-amber-600 to-stone-800",
+  "keywords": "checkers draughts board jump king capture ai two player strategy classic"
+ },
+ {
+  "slug": "dots-and-boxes",
+  "title": "Dots & Boxes",
+  "tagline": "Draw lines, close boxes, and outsmart the computer.",
+  "category": "Strategy",
+  "icon": "fa-border-all",
+  "gradient": "from-cyan-400 via-sky-500 to-blue-600",
+  "keywords": "dots and boxes lines squares pencil paper strategy ai two player chains"
+ },
+ {
+  "slug": "mancala",
+  "title": "Mancala",
+  "tagline": "Sow seeds, earn extra turns and capture across the board.",
+  "category": "Strategy",
+  "icon": "fa-seedling",
+  "gradient": "from-amber-400 via-orange-500 to-red-600",
+  "keywords": "mancala kalah seeds pits sowing count capture board ai two player strategy"
+ },
+ {
+  "slug": "lane-dash",
+  "title": "Lane Dash",
+  "tagline": "Switch lanes, dodge the barriers and grab the gems.",
+  "category": "Arcade",
+  "icon": "fa-road",
+  "gradient": "from-lime-400 via-teal-500 to-cyan-600",
+  "keywords": "runner lanes dodge obstacles endless arcade swipe reflex gems"
+ },
+ {
+  "slug": "star-patrol",
+  "title": "Star Patrol",
+  "tagline": "Steer your ship, blast the waves and grab power-ups.",
+  "category": "Arcade",
+  "icon": "fa-shuttle-space",
+  "gradient": "from-indigo-500 via-purple-500 to-zinc-900",
+  "keywords": "space shooter ship aliens waves arcade shoot power ups vertical"
+ },
+ {
+  "slug": "quick-maths",
+  "title": "Quick Maths",
+  "tagline": "Answer as many sums as you can in 60 seconds.",
+  "category": "Skill",
+  "icon": "fa-calculator",
+  "gradient": "from-emerald-400 via-teal-500 to-sky-400",
+  "keywords": "maths math arithmetic mental addition subtraction multiplication division times tables brain"
+ },
+ {
+  "slug": "number-rush",
+  "title": "Number Rush",
+  "tagline": "Find and tap every number in order — fast.",
+  "category": "Skill",
+  "icon": "fa-arrow-down-1-9",
+  "gradient": "from-amber-300 via-orange-500 to-rose-500",
+  "keywords": "schulte table numbers order focus attention speed brain training tap"
  }
 ]

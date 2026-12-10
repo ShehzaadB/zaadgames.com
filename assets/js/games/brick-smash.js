@@ -4,9 +4,16 @@
   var root = document.getElementById("game-root")
   if (!root) return
 
-  // Logical resolution; the canvas is scaled to fit its container.
+  // Logical resolution; the canvas is scaled to fit its container. On a phone held
+  // upright the field is taller, with room under the paddle for your thumb.
   var W = 480, H = 360, ROWS = 5, COLS = 8, BRICK_H = 16, GAP = 6, TOP = 40
-  var PADDLE_W = 80, PADDLE_H = 10, BALL_R = 6, PADDLE_Y = H - 24
+  var portrait = Zaad.phoneAspect(74)
+  if (portrait) H = Math.round(W / portrait)
+  var THUMB = portrait ? 70 : 0
+  if (portrait) TOP = 40 + Math.round((H - 360) * 0.15)
+  var PADDLE_W = 80, PADDLE_H = 10, BALL_R = 6, PADDLE_Y = H - 24 - THUMB
+  // A taller field means a longer trip, so the ball moves a little faster to keep the pace.
+  var SPEED = 300 * Math.min(1.35, Math.sqrt(H / 360)), MAX_SPEED = 560 * Math.min(1.35, Math.sqrt(H / 360))
   var COLORS = ["#f43f5e", "#f97316", "#eab308", "#22c55e", "#3b82f6"]
   var best = Zaad.best("brick-smash")
 
@@ -18,7 +25,7 @@
          Zaad.bestStat("bs-best") +
     '  </div>' +
     '  <div class="relative w-full overflow-hidden rounded-2xl border border-border">' +
-    '    <canvas class="block aspect-[4/3] w-full touch-none" role="img" aria-label="Brick Smash game board"></canvas>' +
+    '    <canvas class="block w-full touch-none" style="aspect-ratio:' + W + "/" + H + '" role="img" aria-label="Brick Smash game board"></canvas>' +
     '    <div class="overlay" id="bs-overlay"></div>' +
     '    <p id="bs-hint" class="pointer-events-none absolute inset-x-0 bottom-14 hidden text-center text-sm font-medium text-white/80">Click, tap or press Space to launch</p>' +
     '  </div>' +
@@ -79,6 +86,12 @@
       ctx.fillStyle = "rgba(255,255,255,0.18)"
       ctx.fillRect(b.x + 3, b.y + 2, b.w - 6, 3)
     })
+    if (THUMB) {
+      ctx.fillStyle = "rgba(167,139,250,0.06)"; ctx.fillRect(0, H - THUMB, W, THUMB)
+      ctx.fillStyle = "rgba(233,231,255,0.35)"; ctx.font = "500 14px Geist, system-ui, sans-serif"
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"
+      ctx.fillText("slide here", W / 2, H - THUMB / 2)
+    }
     ctx.fillStyle = "#e9e7ff"
     ctx.shadowColor = "#a78bfa"
     ctx.shadowBlur = 12
@@ -92,8 +105,8 @@
 
   function launch() {
     var angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.8
-    g.ball.vx = Math.cos(angle) * 300
-    g.ball.vy = Math.sin(angle) * 300
+    g.ball.vx = Math.cos(angle) * SPEED
+    g.ball.vy = Math.sin(angle) * SPEED
     setStatus("running")
   }
 
@@ -127,7 +140,7 @@
       if (b.vy > 0 && b.y + BALL_R >= PADDLE_Y && b.y + BALL_R <= PADDLE_Y + PADDLE_H + 6 &&
           b.x >= g.paddle - BALL_R && b.x <= g.paddle + PADDLE_W + BALL_R) {
         var hit = (b.x - (g.paddle + PADDLE_W / 2)) / (PADDLE_W / 2)
-        var v = Math.min(560, Math.hypot(b.vx, b.vy) * 1.02)
+        var v = Math.min(MAX_SPEED, Math.hypot(b.vx, b.vy) * 1.02)
         var a = hit * (Math.PI / 3)
         b.vx = Math.sin(a) * v
         b.vy = -Math.cos(a) * v
@@ -203,12 +216,13 @@
   window.addEventListener("keyup", function (e) { onKey(e, false) })
 
   new ResizeObserver(function () {
-    var dpr = window.devicePixelRatio || 1
+    var dpr = Math.min(2, window.devicePixelRatio || 1)
     canvas.width = Math.round(canvas.clientWidth * dpr)
     canvas.height = Math.round(canvas.clientWidth * (H / W) * dpr)
     draw()
   }).observe(canvas)
 
+  Zaad.fit(canvas.parentElement, W / H)
   newState()
   draw()
   showOverlay("Brick Smash", "Mouse, touch, or ← → keys", "Start", "fa-play")

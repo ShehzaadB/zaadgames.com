@@ -6,7 +6,44 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)) }
 
   /* ---------- Helpers shared with the games ---------- */
+  // A phone (touch screen, small): games use full-screen, portrait-shaped layouts there.
+  var PHONE = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches) && Math.min(screen.width, screen.height) < 600
+
   window.Zaad = {
+    phone: PHONE,
+
+    /** On a phone held upright: the width / height shape a game's play area should use so
+        that, in full-screen play, it fills the screen below `uiHeight` px of the game's own
+        stats and buttons. Returns null on laptops, tablets and in landscape, where games
+        keep their normal shape. */
+    phoneAspect: function (uiHeight) {
+      if (!PHONE || window.innerHeight < window.innerWidth) return null
+      var w = window.innerWidth - 24, h = window.innerHeight - 76 - (uiHeight || 0)
+      return Math.max(0.42, Math.min(0.8, w / h))
+    },
+
+    /** Keeps `el` at the given width / height `aspect` and, during full-screen play, makes it
+        as large as fits on screen without scrolling. Returns a function that re-applies it. */
+    fit: function (el, aspect) {
+      el.style.aspectRatio = String(aspect)
+      function apply() {
+        var frame = document.getElementById("game-frame"), gameRoot = document.getElementById("game-root")
+        el.style.width = ""; el.style.height = ""; el.style.marginLeft = ""; el.style.marginRight = ""
+        if (!frame || !gameRoot || !frame.hasAttribute("data-immersive")) return
+        var cs = getComputedStyle(frame)
+        var avail = frame.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+        var other = gameRoot.offsetHeight - el.offsetHeight
+        var maxW = el.parentElement ? el.parentElement.clientWidth : el.clientWidth
+        var h = Math.max(160, Math.min(avail - other, maxW / aspect))
+        el.style.height = h + "px"
+        el.style.width = h * aspect + "px"
+        el.style.marginLeft = el.style.marginRight = "auto"
+      }
+      window.addEventListener("resize", apply)
+      apply()
+      return apply
+    },
+
     /** Best score saved in localStorage on this device only (see Privacy Policy). */
     best: function (key, lowerIsBetter) {
       var k = "zaadgames:best:" + key
@@ -95,11 +132,13 @@
   var gameRoot = $("#game-root")
   if (fsBtn && frame && gameRoot) {
     var immersive = false, optedOut = false
-    var phone = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches) && Math.min(screen.width, screen.height) < 600
+    var phone = PHONE
 
     var setImmersive = function (on) {
       if (on === immersive) return
       immersive = on
+      if (on) frame.setAttribute("data-immersive", "")
+      else frame.removeAttribute("data-immersive")
       frame.style.cssText = on
         ? "position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:60;margin:0;border:0;border-radius:0;box-shadow:none;" +
           "background:var(--background);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;" +
