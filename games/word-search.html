@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=f82e1ed53e">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "pyroluxury@gmail.com"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Word Search", "description": "A relaxing word puzzle with eight themes, from animals and space to music and the weather. Hidden words run across, down and — on harder levels — diagonally and backwards. Drag across the letters (or tap the first and last letter) to circle a word; find them all to finish the puzzle. Every grid is freshly generated, and your best time per difficulty is saved.", "url": "https://zaadgames.com/games/word-search.html", "genre": "Puzzle", "gamePlatform": ["Web browser", "Mobile"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://zaadgames.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zaadgames.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://zaadgames.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Word Search", "item": "https://zaadgames.com/games/word-search.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can words be backwards?", "acceptedAnswer": {"@type": "Answer", "text": "Only on Hard, which uses all eight directions. Easy and Medium words read forwards."}}, {"@type": "Question", "name": "Do hints count against me?", "acceptedAnswer": {"@type": "Answer", "text": "A hint reveals a word's start, but times with hints are not saved as best times."}}, {"@type": "Question", "name": "Is the grid different each game?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Words and positions are chosen at random every time."}}]}</script>
 </head>
 <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased" data-root="../">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
@@ -111,6 +112,26 @@
             <h3 class="mt-6 flex items-center gap-2 font-semibold"><i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> Tips &amp; tricks</h3>
             <ul class="mt-3 ml-5 list-disc space-y-2 text-muted-foreground"><li>Scan for uncommon letters like Q, Z, X or J first.</li><li>Look for a word&#x27;s first two letters together, then follow the line.</li><li>On Hard, remember words can run backwards.</li></ul>
           </section>
+
+          <section class="rounded-2xl border border-border/70 p-6" aria-labelledby="guide">
+            <h2 id="guide" class="text-xl font-semibold">Word Search guide</h2>
+            <h3 class="mt-4 font-semibold">How the game works</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Choose a theme and a difficulty, then find every word in the list hidden in the grid of letters. Drag across the letters of a word (or tap its first and last letters) to mark it. Found words are highlighted in the grid and crossed off the list. Your time counts up, and each difficulty keeps its own best time for puzzles finished without hints.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">There are eight themes: Animals, Space, Food, Sports, Nature, Ocean, Music and Weather. Easy hides 6 words in an 8 × 8 grid, running only across and down. Medium hides 8 words in a 10 × 10 grid and adds diagonals. Hard hides 10 words in a 12 × 12 grid in all eight directions, including backwards. Every new game builds a fresh grid.</p>
+            <h3 class="mt-6 font-semibold">Strategy that actually helps</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Hunt for rare letters. Letters like Z, X, Q, J and K appear less often in the filler, so a word containing one is often easiest to spot by searching for that letter first.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Search for the first two letters. Rather than reading the grid like a book, pick a word and look for its first letter, then check the eight neighbouring squares for the second. This is much faster than scanning for the whole word.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Sweep in lines. Run your eyes along each row, then each column, then each diagonal. A methodical sweep finds words that random scanning misses, especially backwards ones on Hard.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Do long words first. Long words cross more of the grid, so finding them early removes letters you no longer need to consider.</p>
+            <h3 class="mt-6 font-semibold">Common questions</h3>
+            <h4 class="mt-4 font-medium">Can words be backwards?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">Only on Hard, which uses all eight directions. Easy and Medium words read forwards.</p>
+            <h4 class="mt-4 font-medium">Do hints count against me?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">A hint reveals a word's start, but times with hints are not saved as best times.</p>
+            <h4 class="mt-4 font-medium">Is the grid different each game?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">Yes. Words and positions are chosen at random every time.</p>
+            <p class="mt-6 text-xs text-muted-foreground">Last updated 10 December 2026</p>
+          </section>
         </div>
 
         <aside class="space-y-6">
@@ -164,7 +185,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -183,7 +204,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -208,7 +229,7 @@
       </div>
       <div><h3 class="text-sm font-semibold">Games</h3><ul class="mt-4 space-y-2.5"><li><a href="../games/neon-snake.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Neon Snake</a></li><li><a href="../games/memory-flip.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Memory Flip</a></li><li><a href="../games/tic-tac-toe.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Tic-Tac-Toe</a></li><li><a href="../games/reflex-rush.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Reflex Rush</a></li><li><a href="../games/brick-smash.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Brick Smash</a></li></ul></div>
       <div><h3 class="text-sm font-semibold">Categories</h3><ul class="mt-4 space-y-2.5"><li><a href="../games.html?category=Arcade" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Arcade</a></li><li><a href="../games.html?category=Puzzle" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Puzzle</a></li><li><a href="../games.html?category=Strategy" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Strategy</a></li><li><a href="../games.html?category=Skill" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Skill</a></li></ul></div>
-      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
+      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../updates.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">What&#x27;s new</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
     </div>
     <div class="border-t border-border/60">
       <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">

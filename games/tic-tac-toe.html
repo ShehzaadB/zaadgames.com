@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=f82e1ed53e">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "pyroluxury@gmail.com"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Tic-Tac-Toe", "description": "The timeless game of noughts and crosses, with an AI opponent at three difficulty levels and a two-player mode for playing side by side. On Hard, the computer plays perfectly — a draw is a win.", "url": "https://zaadgames.com/games/tic-tac-toe.html", "genre": "Strategy", "gamePlatform": ["Web browser", "Mobile"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://zaadgames.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zaadgames.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://zaadgames.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Tic-Tac-Toe", "item": "https://zaadgames.com/games/tic-tac-toe.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can anyone beat the Hard computer?", "acceptedAnswer": {"@type": "Answer", "text": "No. It plays perfect moves, so the best possible result against it is a draw."}}, {"@type": "Question", "name": "Who goes first?", "acceptedAnswer": {"@type": "Answer", "text": "X always moves first. Against the computer, you are X."}}, {"@type": "Question", "name": "Does the tally reset?", "acceptedAnswer": {"@type": "Answer", "text": "Changing the mode starts a fresh tally. Restarting a game within the same mode keeps it."}}]}</script>
 </head>
 <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased" data-root="../">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
@@ -111,6 +112,28 @@
             <h3 class="mt-6 flex items-center gap-2 font-semibold"><i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> Tips &amp; tricks</h3>
             <ul class="mt-3 ml-5 list-disc space-y-2 text-muted-foreground"><li>Opening in a corner gives the opponent the most chances to slip up.</li><li>Always block an opponent who has two in a row.</li></ul>
           </section>
+
+          <section class="rounded-2xl border border-border/70 p-6" aria-labelledby="guide">
+            <h2 id="guide" class="text-xl font-semibold">Tic-Tac-Toe guide</h2>
+            <h3 class="mt-4 font-semibold">How the game works</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Two players take turns placing X and O on a 3 × 3 board. Three of your marks in a row, column or diagonal wins; a full board with no line is a draw. You play X and move first against the computer, or pick 2 Players to share one device with a friend. The score bar keeps a running tally of wins and draws for the session.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">The computer has three levels. On Easy it plays a random square most of the time. On Medium it plays perfectly about 70 percent of the time and occasionally slips. On Hard it searches every possible continuation of the game, so it never loses: the best you can do is a draw.</p>
+            <h3 class="mt-6 font-semibold">Strategy that actually helps</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Take the centre or a corner first. The centre is part of four possible lines, more than any other square, and corners are part of three. An edge square is the weakest opening.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Look for forks. A fork is a move that creates two threats at once; your opponent can only block one of them. The classic fork comes from holding two opposite corners and then taking a third corner.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Always block first. Before making your own plan, check whether your opponent has two in a row. Missing a single block is how most games against Medium are lost.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Against Hard, aim for the draw. Tic-tac-toe is a solved game: with perfect play from both sides it always ends in a draw. Holding the unbeatable computer to a draw every time means you are playing perfectly too.</p>
+            <h3 class="mt-6 font-semibold">A little history</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Games of three in a row are very old; boards for similar games have been found from the ancient world, and the pencil-and-paper version has been a classroom favourite for generations. Because it is small enough to analyse completely, it was also one of the first games ever played by a computer program.</p>
+            <h3 class="mt-6 font-semibold">Common questions</h3>
+            <h4 class="mt-4 font-medium">Can anyone beat the Hard computer?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">No. It plays perfect moves, so the best possible result against it is a draw.</p>
+            <h4 class="mt-4 font-medium">Who goes first?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">X always moves first. Against the computer, you are X.</p>
+            <h4 class="mt-4 font-medium">Does the tally reset?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">Changing the mode starts a fresh tally. Restarting a game within the same mode keeps it.</p>
+            <p class="mt-6 text-xs text-muted-foreground">Last updated 10 December 2026</p>
+          </section>
         </div>
 
         <aside class="space-y-6">
@@ -145,7 +168,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -208,7 +231,7 @@
       </div>
       <div><h3 class="text-sm font-semibold">Games</h3><ul class="mt-4 space-y-2.5"><li><a href="../games/neon-snake.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Neon Snake</a></li><li><a href="../games/memory-flip.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Memory Flip</a></li><li><a href="../games/tic-tac-toe.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Tic-Tac-Toe</a></li><li><a href="../games/reflex-rush.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Reflex Rush</a></li><li><a href="../games/brick-smash.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Brick Smash</a></li></ul></div>
       <div><h3 class="text-sm font-semibold">Categories</h3><ul class="mt-4 space-y-2.5"><li><a href="../games.html?category=Arcade" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Arcade</a></li><li><a href="../games.html?category=Puzzle" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Puzzle</a></li><li><a href="../games.html?category=Strategy" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Strategy</a></li><li><a href="../games.html?category=Skill" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Skill</a></li></ul></div>
-      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
+      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../updates.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">What&#x27;s new</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
     </div>
     <div class="border-t border-border/60">
       <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">

@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=f82e1ed53e">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "pyroluxury@gmail.com"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Bubble Burst", "description": "A colorful bubble shooter. Aim the launcher, bank shots off the walls, and land your bubble next to two or more of the same color to pop the group. Any bubbles left hanging fall for bonus points. Miss too often and the ceiling drops a row — clear the board to advance to the next level, with more colors and rows each time.", "url": "https://zaadgames.com/games/bubble-burst.html", "genre": "Arcade", "gamePlatform": ["Web browser", "Mobile"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://zaadgames.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zaadgames.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://zaadgames.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Bubble Burst", "item": "https://zaadgames.com/games/bubble-burst.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When does the ceiling move down?", "acceptedAnswer": {"@type": "Answer", "text": "After six shots in a row that don't pop any bubbles. Any pop resets the count."}}, {"@type": "Question", "name": "Why are dropped bubbles worth more?", "acceptedAnswer": {"@type": "Answer", "text": "Cutting off a section takes planning, so falling bubbles score 20 each, with a multiplier for big drops."}}, {"@type": "Question", "name": "Can I play on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drag to aim and release to fire."}}]}</script>
 </head>
 <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased" data-root="../">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
@@ -111,6 +112,26 @@
             <h3 class="mt-6 flex items-center gap-2 font-semibold"><i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> Tips &amp; tricks</h3>
             <ul class="mt-3 ml-5 list-disc space-y-2 text-muted-foreground"><li>Bounce shots off the walls to reach tricky gaps.</li><li>Aim for bubbles holding up big clusters — the drop bonus is huge.</li><li>Use the swap to save a color you&#x27;ll need later.</li></ul>
           </section>
+
+          <section class="rounded-2xl border border-border/70 p-6" aria-labelledby="guide">
+            <h2 id="guide" class="text-xl font-semibold">Bubble Burst guide</h2>
+            <h3 class="mt-4 font-semibold">How the game works</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Aim the launcher at the bottom of the screen and fire coloured bubbles into the cluster above. When your bubble touches a group of the same colour and makes a group of three or more, they all pop for 10 points each. Any bubbles left hanging with no connection to the ceiling fall too, and dropped bubbles are worth more: 20 points each, multiplied when many fall at once.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Every six shots that don't pop anything, the whole cluster moves one row closer to you. If the bubbles reach the line near the launcher, the game is over. Clearing the board finishes the level with a bonus of 500 points times the level number. Each level starts with more rows, and new colours are added as you progress, from three colours up to six.</p>
+            <h3 class="mt-6 font-semibold">Strategy that actually helps</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Bank shots off the walls. Bubbles bounce off the side walls, so you can reach spots that are blocked from a direct shot. Aim at the wall and follow the guide line.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Go for drops, not pops. Popping a few bubbles that hold up a large section is worth far more than popping a big group in the open, because everything below falls for double points.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Watch the next bubble. Plan your current shot with the following one in mind, so you are not left with a colour that has nowhere useful to go.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Keep an eye on the drop counter. When the cluster is about to move down, a shot that pops something resets the counter and buys you time.</p>
+            <h3 class="mt-6 font-semibold">Common questions</h3>
+            <h4 class="mt-4 font-medium">When does the ceiling move down?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">After six shots in a row that don't pop any bubbles. Any pop resets the count.</p>
+            <h4 class="mt-4 font-medium">Why are dropped bubbles worth more?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">Cutting off a section takes planning, so falling bubbles score 20 each, with a multiplier for big drops.</p>
+            <h4 class="mt-4 font-medium">Can I play on a phone?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">Yes. Drag to aim and release to fire.</p>
+            <p class="mt-6 text-xs text-muted-foreground">Last updated 10 December 2026</p>
+          </section>
         </div>
 
         <aside class="space-y-6">
@@ -183,7 +204,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -208,7 +229,7 @@
       </div>
       <div><h3 class="text-sm font-semibold">Games</h3><ul class="mt-4 space-y-2.5"><li><a href="../games/neon-snake.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Neon Snake</a></li><li><a href="../games/memory-flip.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Memory Flip</a></li><li><a href="../games/tic-tac-toe.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Tic-Tac-Toe</a></li><li><a href="../games/reflex-rush.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Reflex Rush</a></li><li><a href="../games/brick-smash.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Brick Smash</a></li></ul></div>
       <div><h3 class="text-sm font-semibold">Categories</h3><ul class="mt-4 space-y-2.5"><li><a href="../games.html?category=Arcade" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Arcade</a></li><li><a href="../games.html?category=Puzzle" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Puzzle</a></li><li><a href="../games.html?category=Strategy" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Strategy</a></li><li><a href="../games.html?category=Skill" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Skill</a></li></ul></div>
-      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
+      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../updates.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">What&#x27;s new</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
     </div>
     <div class="border-t border-border/60">
       <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">

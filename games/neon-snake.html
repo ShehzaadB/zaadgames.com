@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=f82e1ed53e">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "pyroluxury@gmail.com"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Neon Snake", "description": "Guide a glowing snake around a neon grid, collecting orbs to grow longer and score higher. The snake speeds up as you grow, so every orb raises the stakes. Neon Snake is a ZaadGames take on the classic arcade snake genre, tuned for quick sessions on both keyboard and touch screens.", "url": "https://zaadgames.com/games/neon-snake.html", "genre": "Arcade", "gamePlatform": ["Web browser", "Mobile"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://zaadgames.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zaadgames.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://zaadgames.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Neon Snake", "item": "https://zaadgames.com/games/neon-snake.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the snake pass through walls?", "acceptedAnswer": {"@type": "Answer", "text": "No. The walls are solid, so leaving the grid ends the game. Plan your turns before you reach an edge."}}, {"@type": "Question", "name": "Why did my snake suddenly get faster?", "acceptedAnswer": {"@type": "Answer", "text": "Speed is tied to length. Every segment you add makes each step slightly quicker, up to a fixed maximum speed."}}, {"@type": "Question", "name": "Where is my best score saved?", "acceptedAnswer": {"@type": "Answer", "text": "On your own device, in your browser's local storage. It is not uploaded anywhere, and clearing your browser data resets it."}}]}</script>
 </head>
 <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased" data-root="../">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
@@ -111,6 +112,28 @@
             <h3 class="mt-6 flex items-center gap-2 font-semibold"><i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> Tips &amp; tricks</h3>
             <ul class="mt-3 ml-5 list-disc space-y-2 text-muted-foreground"><li>Hug the edges early to keep the middle open for later.</li><li>Plan two moves ahead — reversing direction is not allowed.</li></ul>
           </section>
+
+          <section class="rounded-2xl border border-border/70 p-6" aria-labelledby="guide">
+            <h2 id="guide" class="text-xl font-semibold">Neon Snake guide</h2>
+            <h3 class="mt-4 font-semibold">How the game works</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Neon Snake is played on a 20 × 20 grid. Your snake moves one square at a time in the direction you last chose, and every piece of food you eat adds one segment to its tail and 10 points to your score. The run ends the moment the head hits one of the four walls or any part of the snake's own body.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">The snake speeds up as it grows. A short snake takes a step roughly every 140 milliseconds; each extra segment shaves a little off that, down to a floor of about 60 milliseconds per step. That means the late game is not only more crowded but genuinely faster, so the habits that keep you alive early on matter more the longer you survive.</p>
+            <h3 class="mt-6 font-semibold">Strategy that actually helps</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Stay near the edges early. When the snake is short, running along a wall and turning in late leaves the middle of the board open for later, when you will need room to manoeuvre.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Think in loops, not straight lines. Experienced players fold the snake back and forth in tidy rows (a pattern sometimes called zig-zagging or 'lawnmowing'). It wastes a few moves, but it guarantees there is always a free path back to the open part of the board.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Never chase food into a dead end. Before you turn toward a piece of food, check that there is an exit on the far side. A long snake that enters a pocket narrower than itself has no way out.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Buffer your turns. Direction changes are queued, so you can press two turns in quick succession to make a tight U-turn. Pressing the reverse direction straight away does nothing, which prevents accidental instant crashes.</p>
+            <h3 class="mt-6 font-semibold">A little history</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">The idea behind snake games goes back to the 1976 arcade game Blockade, where two players steered growing lines and tried not to crash. The single-player 'eat and grow' version became one of the most-played games of the late 1990s when it shipped on mobile phones. Neon Snake keeps the classic rules and adds smooth controls for keyboard, buttons and swipes.</p>
+            <h3 class="mt-6 font-semibold">Common questions</h3>
+            <h4 class="mt-4 font-medium">Can the snake pass through walls?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">No. The walls are solid, so leaving the grid ends the game. Plan your turns before you reach an edge.</p>
+            <h4 class="mt-4 font-medium">Why did my snake suddenly get faster?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">Speed is tied to length. Every segment you add makes each step slightly quicker, up to a fixed maximum speed.</p>
+            <h4 class="mt-4 font-medium">Where is my best score saved?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">On your own device, in your browser's local storage. It is not uploaded anywhere, and clearing your browser data resets it.</p>
+            <p class="mt-6 text-xs text-muted-foreground">Last updated 10 December 2026</p>
+          </section>
         </div>
 
         <aside class="space-y-6">
@@ -164,7 +187,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -183,7 +206,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -208,7 +231,7 @@
       </div>
       <div><h3 class="text-sm font-semibold">Games</h3><ul class="mt-4 space-y-2.5"><li><a href="../games/neon-snake.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Neon Snake</a></li><li><a href="../games/memory-flip.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Memory Flip</a></li><li><a href="../games/tic-tac-toe.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Tic-Tac-Toe</a></li><li><a href="../games/reflex-rush.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Reflex Rush</a></li><li><a href="../games/brick-smash.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Brick Smash</a></li></ul></div>
       <div><h3 class="text-sm font-semibold">Categories</h3><ul class="mt-4 space-y-2.5"><li><a href="../games.html?category=Arcade" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Arcade</a></li><li><a href="../games.html?category=Puzzle" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Puzzle</a></li><li><a href="../games.html?category=Strategy" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Strategy</a></li><li><a href="../games.html?category=Skill" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Skill</a></li></ul></div>
-      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
+      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../updates.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">What&#x27;s new</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
     </div>
     <div class="border-t border-border/60">
       <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">

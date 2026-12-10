@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=f82e1ed53e">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "pyroluxury@gmail.com"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Memory Flip", "description": "Flip cards two at a time to find matching icons. Memory Flip trains short-term memory and concentration, with three difficulty levels from a relaxed 4×3 board to a demanding 6×4 grid. Your best move count is saved on this device so you can keep beating it.", "url": "https://zaadgames.com/games/memory-flip.html", "genre": "Puzzle", "gamePlatform": ["Web browser", "Mobile"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://zaadgames.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zaadgames.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://zaadgames.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Memory Flip", "item": "https://zaadgames.com/games/memory-flip.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a move?", "acceptedAnswer": {"@type": "Answer", "text": "Turning over two cards is one move, whether they match or not."}}, {"@type": "Question", "name": "Is the Hard grid the same each time?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every game shuffles the cards into a new random layout."}}, {"@type": "Question", "name": "Is there a time limit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Memory Flip ranks you only on moves, so take your time and play carefully."}}]}</script>
 </head>
 <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased" data-root="../">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
@@ -111,6 +112,28 @@
             <h3 class="mt-6 flex items-center gap-2 font-semibold"><i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> Tips &amp; tricks</h3>
             <ul class="mt-3 ml-5 list-disc space-y-2 text-muted-foreground"><li>Work systematically row by row on your first pass.</li><li>Say the icon name in your head — it helps you remember.</li></ul>
           </section>
+
+          <section class="rounded-2xl border border-border/70 p-6" aria-labelledby="guide">
+            <h2 id="guide" class="text-xl font-semibold">Memory Flip guide</h2>
+            <h3 class="mt-4 font-semibold">How the game works</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Memory Flip deals a grid of face-down cards made of matching pairs: 6 pairs on Easy, 8 on Medium and 12 on Hard. You turn over two cards per move. If they match they stay face up; if not, they flip back after a moment. The game ends when every pair is found, and your score is the number of moves you needed, so lower is better. Each difficulty keeps its own personal best.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Every new game shuffles the cards, so there is no layout to learn by heart. The only way to improve is to get better at remembering what you have already seen.</p>
+            <h3 class="mt-6 font-semibold">Strategy that actually helps</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Use your first flip on an unseen card. If it matches something you have already seen, take the pair. If it doesn't, your second flip is free information: turn over another unknown card rather than guessing at a remembered one.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Sweep the grid in order. Flipping cards row by row, left to right, makes their positions much easier to remember than jumping around at random, because you can recall 'third card, second row' instead of a scattered set of spots.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Name what you see. Saying 'rocket, top left' in your head links the picture to a place and noticeably improves recall. This is the same chunking trick memory athletes use.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Know what a good score looks like. With perfect memory and no lucky guesses, you need about 1.5 to 2 moves per pair. Getting close to that on Hard is a real achievement.</p>
+            <h3 class="mt-6 font-semibold">Why it is good for you</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Pair-matching games exercise visual working memory, the short-term store that holds what you have just seen. Psychologists have long noted that people can hold only a handful of separate items there at once, which is why the techniques above, which group items together, make such a difference.</p>
+            <h3 class="mt-6 font-semibold">Common questions</h3>
+            <h4 class="mt-4 font-medium">What counts as a move?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">Turning over two cards is one move, whether they match or not.</p>
+            <h4 class="mt-4 font-medium">Is the Hard grid the same each time?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">No. Every game shuffles the cards into a new random layout.</p>
+            <h4 class="mt-4 font-medium">Is there a time limit?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">No. Memory Flip ranks you only on moves, so take your time and play carefully.</p>
+            <p class="mt-6 text-xs text-muted-foreground">Last updated 10 December 2026</p>
+          </section>
         </div>
 
         <aside class="space-y-6">
@@ -145,7 +168,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -164,7 +187,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -183,7 +206,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -208,7 +231,7 @@
       </div>
       <div><h3 class="text-sm font-semibold">Games</h3><ul class="mt-4 space-y-2.5"><li><a href="../games/neon-snake.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Neon Snake</a></li><li><a href="../games/memory-flip.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Memory Flip</a></li><li><a href="../games/tic-tac-toe.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Tic-Tac-Toe</a></li><li><a href="../games/reflex-rush.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Reflex Rush</a></li><li><a href="../games/brick-smash.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Brick Smash</a></li></ul></div>
       <div><h3 class="text-sm font-semibold">Categories</h3><ul class="mt-4 space-y-2.5"><li><a href="../games.html?category=Arcade" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Arcade</a></li><li><a href="../games.html?category=Puzzle" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Puzzle</a></li><li><a href="../games.html?category=Strategy" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Strategy</a></li><li><a href="../games.html?category=Skill" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Skill</a></li></ul></div>
-      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
+      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../updates.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">What&#x27;s new</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
     </div>
     <div class="border-t border-border/60">
       <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">

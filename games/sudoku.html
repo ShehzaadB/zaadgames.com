@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=f82e1ed53e">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaadgames.com/#website", "url": "https://zaadgames.com/", "name": "ZaadGames", "description": "Play free, fast-loading browser games on ZaadGames — arcade, puzzle, strategy and skill games that run instantly on desktop and mobile. No downloads, no sign-up.", "potentialAction": {"@type": "SearchAction", "target": "https://zaadgames.com/games.html?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "@id": "https://zaadgames.com/#organization", "name": "ZaadGames", "url": "https://zaadgames.com/", "email": "pyroluxury@gmail.com"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Sudoku", "description": "The classic number-placement logic puzzle. Every puzzle is freshly generated and guaranteed to have exactly one solution, at Easy, Medium or Hard difficulty. Same-number highlighting, mistake tracking and optional hints help you learn, and your best time for each difficulty is saved on this device.", "url": "https://zaadgames.com/games/sudoku.html", "genre": "Puzzle", "gamePlatform": ["Web browser", "Mobile"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://zaadgames.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zaadgames.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://zaadgames.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Sudoku", "item": "https://zaadgames.com/games/sudoku.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do these puzzles have one solution?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every generated puzzle is checked to have exactly one valid solution."}}, {"@type": "Question", "name": "Do hints affect my best time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Best times are only recorded for puzzles completed without hints."}}, {"@type": "Question", "name": "Can I use a keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select a square and type a digit; Backspace or Delete clears it."}}]}</script>
 </head>
 <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased" data-root="../">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
@@ -111,6 +112,28 @@
             <h3 class="mt-6 flex items-center gap-2 font-semibold"><i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> Tips &amp; tricks</h3>
             <ul class="mt-3 ml-5 list-disc space-y-2 text-muted-foreground"><li>Scan for rows, columns or boxes that are only missing one or two digits.</li><li>Look for the single cell in a box where a digit can go.</li><li>Hints are there when you&#x27;re stuck — but best times need zero hints.</li></ul>
           </section>
+
+          <section class="rounded-2xl border border-border/70 p-6" aria-labelledby="guide">
+            <h2 id="guide" class="text-xl font-semibold">Sudoku guide</h2>
+            <h3 class="mt-4 font-semibold">How the game works</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Fill the 9 × 9 grid so that every row, every column and every 3 × 3 box contains the digits 1 to 9 exactly once. Some numbers are given at the start and can't be changed. Every puzzle here is generated fresh and checked to have exactly one solution, so it can always be solved by logic alone, without guessing.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Easy puzzles start with 43 numbers filled in, Medium with 34 and Hard with 27. The game tracks your time and mistakes. A Hint fills in one correct square if you get stuck, but best times only count for puzzles solved without hints, and each difficulty keeps its own best time.</p>
+            <h3 class="mt-6 font-semibold">Solving techniques</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">Scan for single positions. Pick a digit and look at each box: if that digit can only go in one square of the box, because the other squares are blocked by the same digit in their row or column, place it there. Repeating this for every digit solves most Easy puzzles.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Look for single candidates. For a single empty square, cross out every digit already in its row, column and box. If only one digit is left, that is the answer.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Use pairs. If two squares in the same row, column or box can only hold the same two digits, those digits are taken, and you can remove them from every other square in that group. This idea unlocks many Medium and Hard puzzles.</p>
+            <p class="mt-3 leading-7 text-muted-foreground">Work steadily, not quickly. One wrong number spreads errors across the grid. It is faster in the end to place only digits you are certain of.</p>
+            <h3 class="mt-6 font-semibold">A little history</h3>
+            <p class="mt-3 leading-7 text-muted-foreground">The modern puzzle was first published in 1979 in an American puzzle magazine under the name Number Place. It became popular in Japan in the 1980s, where it received the name Sudoku, and spread around the world in the mid-2000s.</p>
+            <h3 class="mt-6 font-semibold">Common questions</h3>
+            <h4 class="mt-4 font-medium">Do these puzzles have one solution?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">Yes. Every generated puzzle is checked to have exactly one valid solution.</p>
+            <h4 class="mt-4 font-medium">Do hints affect my best time?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">Yes. Best times are only recorded for puzzles completed without hints.</p>
+            <h4 class="mt-4 font-medium">Can I use a keyboard?</h4>
+            <p class="mt-1 leading-7 text-muted-foreground">Yes. Select a square and type a digit; Backspace or Delete clears it.</p>
+            <p class="mt-6 text-xs text-muted-foreground">Last updated 10 December 2026</p>
+          </section>
         </div>
 
         <aside class="space-y-6">
@@ -164,7 +187,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -183,7 +206,7 @@
             <div class="absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/20 group-hover:opacity-100">
               <span class="grid size-14 place-items-center rounded-full bg-white shadow-lg"><i class="fa-solid fa-play ml-0.5 text-lg text-neutral-900" aria-hidden="true"></i></span>
             </div>
-            <span class="badge absolute top-3 left-3 bg-white/90 text-neutral-900 shadow-sm">New</span>
+            
           </div>
           <div class="flex flex-1 flex-col gap-1.5 p-4">
             <div class="flex items-center justify-between gap-2">
@@ -208,7 +231,7 @@
       </div>
       <div><h3 class="text-sm font-semibold">Games</h3><ul class="mt-4 space-y-2.5"><li><a href="../games/neon-snake.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Neon Snake</a></li><li><a href="../games/memory-flip.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Memory Flip</a></li><li><a href="../games/tic-tac-toe.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Tic-Tac-Toe</a></li><li><a href="../games/reflex-rush.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Reflex Rush</a></li><li><a href="../games/brick-smash.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Brick Smash</a></li></ul></div>
       <div><h3 class="text-sm font-semibold">Categories</h3><ul class="mt-4 space-y-2.5"><li><a href="../games.html?category=Arcade" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Arcade</a></li><li><a href="../games.html?category=Puzzle" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Puzzle</a></li><li><a href="../games.html?category=Strategy" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Strategy</a></li><li><a href="../games.html?category=Skill" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Skill</a></li></ul></div>
-      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
+      <div><h3 class="text-sm font-semibold">Company</h3><ul class="mt-4 space-y-2.5"><li><a href="../about.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About us</a></li><li><a href="../updates.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">What&#x27;s new</a></li><li><a href="../contact.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li><li><a href="../privacy-policy.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</a></li><li><a href="../terms.html" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Terms of Use</a></li></ul></div>
     </div>
     <div class="border-t border-border/60">
       <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">
